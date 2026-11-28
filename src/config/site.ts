@@ -42,7 +42,8 @@ export const siteConfig = {
     name: 'Kirk',
     handle: '@kirktools',
     role: '独立开发者 · 工具构建者',
-    email: 'hello@kirkdev.cn',
+    /** 联系邮箱：开通或确定后在此填写，留空时页面自动隐藏邮箱入口 */
+    email: '',
     githubOrgUrl: 'https://github.com/kirktools',
     bio: '专注于构建轻量、克制、顺手的 AI 与日常效率工具，涵盖 Chrome 浏览器扩展、独立桌面/Web 应用及开发者小工具。',
   },
@@ -100,6 +101,6 @@ export const siteConfig = {
     icpUrl: 'https://beian.miit.gov.cn/',
     psb: '',
     psbUrl: 'https://beian.mps.gov.cn/#/query/webSearch',
-    showPsbPlaceholder: true,
+    showPsbPlaceholder: false,
   } satisfies FilingConfig,
 } as const;

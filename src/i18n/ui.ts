@@ -12,7 +12,7 @@ export const ui = {
       blog: '博客',
     },
     hero: {
-      badge: 'kirktools · Open Source',
+      badge: 'Open Source · 独立开发',
       subtitle: '打造顺手的 AI 与原生效率工具',
       explore: '探索作品',
       github: 'GitHub',
@@ -151,7 +151,7 @@ export const ui = {
       blog: 'Blog',
     },
     hero: {
-      badge: 'kirktools · Open Source',
+      badge: 'Open Source · Indie Studio',
       subtitle: 'Crafting fast, local-first AI & native productivity tools',
       explore: 'Explore Tools',
       github: 'GitHub',

@@ -96,15 +96,17 @@ const contactEmail = privacy.contactEmail ?? siteConfig.author.email;
         <h2 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">{t.privacy.sec5}</h2>
         <p class="mt-2">{t.privacy.sec5Intro}</p>
         <ul class="mt-3 list-disc space-y-1 pl-5">
-          <li>
-            {t.privacy.emailLabel}
-            <a
-              href={`mailto:${contactEmail}`}
-              class="font-mono text-sky-600 underline decoration-sky-500/30 underline-offset-4 hover:text-sky-500 dark:text-sky-400"
-            >
-              {contactEmail}
-            </a>
-          </li>
+          {contactEmail && (
+            <li>
+              {t.privacy.emailLabel}
+              <a
+                href={`mailto:${contactEmail}`}
+                class="font-mono text-sky-600 underline decoration-sky-500/30 underline-offset-4 hover:text-sky-500 dark:text-sky-400"
+              >
+                {contactEmail}
+              </a>
+            </li>
+          )}
           <li>
             {t.privacy.repoLabel}
             <a
