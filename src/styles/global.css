@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#f7f7f5] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100;
+    @apply selection:bg-sky-500/20 selection:text-sky-700 dark:selection:text-sky-300;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+/* 顶部极光环境光晕（对应设计稿顶部青蓝氛围光） */
+.top-aurora {
+  background:
+    radial-gradient(50% 38% at 48% -8%, rgb(14 165 233 / 0.16), transparent 72%),
+    radial-gradient(35% 28% at 65% -4%, rgb(99 102 241 / 0.10), transparent 70%);
+}
+
+.dark .top-aurora {
+  background:
+    radial-gradient(50% 40% at 48% -6%, rgb(56 189 248 / 0.22), transparent 72%),
+    radial-gradient(35% 30% at 64% -2%, rgb(99 102 241 / 0.14), transparent 70%);
+}
+
+/* 细微网格背景（仅局部视觉框内使用） */
+.bg-grid-pattern {
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, rgb(113 113 122 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(113 113 122 / 0.08) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(161 161 170 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(161 161 170 / 0.08) 1px, transparent 1px);
+}
+
+/* Hotkey 实体感 3D 键帽 */
+.keycap-3d {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 4px 0 rgb(212 212 216 / 0.9),
+    0 8px 20px -4px rgb(245 158 11 / 0.22);
+}
+
+.dark .keycap-3d {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 4px 0 rgb(9 9 11 / 0.95),
+    0 10px 24px -4px rgb(245 158 11 / 0.30);
+}
+
+/* 柔和入场动效 */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}

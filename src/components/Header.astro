@@ -1,0 +1,185 @@
+---
+import { siteConfig } from '../config/site';
+import { getSwitchLocalePath, ui, withLocalePath, type Locale } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'zh' } = Astro.props;
+const t = ui[locale];
+const currentPath = Astro.url.pathname;
+const switchHref = getSwitchLocalePath(currentPath, locale);
+
+const navItems = [
+  { label: t.nav.projects, href: withLocalePath('/', locale), external: false, enabled: true },
+  { label: t.nav.about, href: withLocalePath('/about', locale), external: false, enabled: true },
+  ...siteConfig.nav
+    .filter((item) => item.external && item.enabled)
+    .map((item) => ({
+      label: item.href.includes('blog') ? t.nav.blog : item.label,
+      href: item.href,
+      external: true,
+      enabled: true,
+    })),
+];
+
+function isActive(href: string, external?: boolean): boolean {
+  if (external) return false;
+  const cleanCurrent = currentPath.replace(/\/+$/, '') || '/';
+  const cleanHref = href.replace(/\/+$/, '') || '/';
+  if (cleanHref === '/' || cleanHref === '/en') {
+    return (
+      cleanCurrent === cleanHref ||
+      cleanCurrent.startsWith(`${cleanHref === '/' ? '' : cleanHref}/projects`)
+    );
+  }
+  return cleanCurrent === cleanHref || cleanCurrent.startsWith(`${cleanHref}/`);
+}
+---
+
+<header class="w-full pt-3">
+  <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <!-- 品牌标识 -->
+    <a href={withLocalePath('/', locale)} class="group flex items-center gap-2.5">
+      <span
+        class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xs transition group-hover:scale-105"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 5v14"></path>
+          <path d="M6 12l7-7"></path>
+          <path d="M10 9.5L17 19"></path>
+        </svg>
+      </span>
+      <span class="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        {siteConfig.name}
+      </span>
+    </a>
+
+    <!-- 右侧极简操作区 -->
+    <div class="flex items-center gap-2 sm:gap-3.5">
+      <nav aria-label="Main navigation" class="hidden items-center gap-1 sm:flex">
+        {
+          navItems.map((item) => {
+            const active = isActive(item.href, item.external);
+            return (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class:list={[
+                  'inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition',
+                  active
+                    ? 'text-zinc-900 dark:text-zinc-50'
+                    : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100',
+                ]}
+              >
+                <span>{item.label}</span>
+                {item.external && (
+                  <svg class="h-3 w-3 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                )}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <span class="hidden h-3.5 w-px bg-zinc-300/70 sm:inline-block dark:bg-zinc-800"></span>
+
+      <!-- 语言切换 -->
+      <a
+        href={switchHref}
+        aria-label={t.a11y.switchLang}
+        title={t.a11y.switchLang}
+        class="inline-flex h-7 items-center rounded-lg px-2 font-mono text-[11px] font-medium text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
+      >
+        {locale === 'zh' ? 'EN' : '中文'}
+      </a>
+
+      <ThemeToggle />
+
+      <a
+        href={siteConfig.author.githubOrgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.a11y.visitGithub}
+        title="GitHub · kirktools"
+        class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+          ></path>
+        </svg>
+      </a>
+
+      <!-- 移动端菜单按钮 -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-label={t.a11y.openMenu}
+        aria-expanded="false"
+        class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 sm:hidden dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100 cursor-pointer"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端折叠导航 -->
+  <div
+    id="mobile-menu"
+    class="mx-auto mt-1 hidden max-w-5xl px-4 sm:hidden"
+  >
+    <nav
+      aria-label="Mobile navigation"
+      class="flex flex-col gap-1 rounded-2xl border border-zinc-200/80 bg-white/95 p-2 shadow-lg backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-900/95"
+    >
+      {
+        navItems.map((item) => {
+          const active = isActive(item.href, item.external);
+          return (
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              class:list={[
+                'flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition',
+                active
+                  ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+                  : 'text-zinc-600 hover:bg-zinc-100/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100',
+              ]}
+            >
+              <span>{item.label}</span>
+              {item.external && (
+                <svg class="h-3.5 w-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn?.addEventListener('click', () => {
+    const isHidden = mobileMenu?.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>

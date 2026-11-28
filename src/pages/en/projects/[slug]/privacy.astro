@@ -1,0 +1,19 @@
+---
+import ProjectPrivacyView from '../../../../views/ProjectPrivacyView.astro';
+import { projects, type Project } from '../../../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectPrivacyView project={project} locale="en" />

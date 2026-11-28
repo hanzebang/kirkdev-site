@@ -1,0 +1,217 @@
+---
+import { accentMeta, categoryLabels, type Project } from '../data/projects';
+import ProjectIcon from './ProjectIcon.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  project: Project;
+  variant?: 'featured' | 'compact';
+}
+
+const { project, variant = 'featured' } = Astro.props;
+const accent = accentMeta[project.accent];
+const detailHref = `/projects/${project.slug}`;
+---
+
+{
+  variant === 'compact' ? (
+    <article
+      class:list={[
+        'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/90 p-5 shadow-xs transition duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800/80 dark:bg-zinc-900/50',
+        accent.hoverBorder,
+      ]}
+    >
+      <div
+        class:list={[
+          'pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-radial opacity-0 blur-2xl transition duration-500 group-hover:opacity-100',
+          accent.glow,
+        ]}
+      />
+
+      <div class="relative flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3.5">
+          <ProjectIcon icon={project.icon} name={project.name} accent={project.accent} size="sm" />
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3
+                class:list={[
+                  'text-base font-semibold tracking-tight text-zinc-900 transition dark:text-zinc-100',
+                  accent.titleHover,
+                ]}
+              >
+                <a href={detailHref} class="after:absolute after:inset-0 focus:outline-none">
+                  {project.name}
+                </a>
+              </h3>
+              <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+                {project.org}/{project.slug}
+              </span>
+            </div>
+            <p class="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {project.tagline}
+            </p>
+          </div>
+        </div>
+
+        <span
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition duration-200 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:text-zinc-500 dark:group-hover:text-zinc-100"
+          aria-hidden="true"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="relative mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-3.5 dark:border-zinc-800/70">
+        <div class="flex flex-wrap gap-1.5">
+          {project.highlights.map((item) => (
+            <span
+              class:list={[
+                'rounded-md border px-2 py-0.5 text-[11px] font-medium',
+                accent.pill,
+              ]}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative z-10 inline-flex items-center gap-1 font-mono text-xs text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+        >
+          <span>GitHub</span>
+          <svg class="h-3 w-3 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+    </article>
+  ) : (
+    <article
+      class:list={[
+        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/95 p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:border-zinc-800/80 dark:bg-zinc-900/60 dark:hover:shadow-black/30',
+        accent.hoverBorder,
+      ]}
+    >
+      <!-- 专属主题角标微光 -->
+      <div
+        class:list={[
+          'pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-radial opacity-40 blur-2xl transition duration-500 group-hover:opacity-100',
+          accent.glow,
+        ]}
+      />
+
+      <div class="relative">
+        <!-- 顶部：图标 + 标题 + 状态 -->
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <ProjectIcon icon={project.icon} name={project.name} accent={project.accent} size="md" />
+            <div>
+              <div class="flex items-center gap-2">
+                <h3
+                  class:list={[
+                    'text-lg font-semibold tracking-tight text-zinc-900 transition dark:text-zinc-50',
+                    accent.titleHover,
+                  ]}
+                >
+                  <a href={detailHref} class="after:absolute after:inset-0 focus:outline-none">
+                    {project.name}
+                  </a>
+                </h3>
+              </div>
+              <div class="mt-0.5 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>{categoryLabels[project.category]}</span>
+                <span class="text-zinc-300 dark:text-zinc-700">·</span>
+                <span class="font-mono">{project.org}</span>
+              </div>
+            </div>
+          </div>
+
+          <StatusBadge status={project.status} />
+        </div>
+
+        <!-- 简介 -->
+        <p class="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          {project.tagline}
+        </p>
+
+        <!-- 核心卖点短标签 -->
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {project.highlights.map((item) => (
+            <span
+              class:list={[
+                'rounded-lg border px-2.5 py-1 text-xs font-medium',
+                accent.pill,
+              ]}
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- 底部轻量信息与直达操作 -->
+      <div class="relative mt-6 flex items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800/70">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
+          {project.techStack.slice(0, 3).map((tech, idx) => (
+            <>
+              {idx > 0 && <span class="text-zinc-300 dark:text-zinc-700">/</span>}
+              <span>{tech}</span>
+            </>
+          ))}
+        </div>
+
+        <div class="relative z-10 flex shrink-0 items-center gap-1.5">
+          {project.websiteUrl && (
+            <a
+              href={project.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="访问项目官网"
+              class="inline-flex h-8 items-center gap-1 rounded-lg border border-zinc-200/80 bg-zinc-50/80 px-2.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 hover:bg-white hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+            >
+              <span>官网</span>
+              <svg class="h-3 w-3 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          )}
+
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.name} GitHub 仓库`}
+            title="GitHub 仓库"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200/80 bg-zinc-50/80 text-zinc-600 transition hover:border-zinc-300 hover:bg-white hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+              />
+            </svg>
+          </a>
+
+          <span
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-white transition duration-200 group-hover:translate-x-0.5 dark:bg-zinc-100 dark:text-zinc-950"
+            aria-hidden="true"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </article>
+  )
+}

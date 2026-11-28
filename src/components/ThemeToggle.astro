@@ -1,0 +1,46 @@
+---
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="切换浅色或深色主题"
+  title="切换浅色 / 深色主题"
+  class="relative inline-flex h-7 w-12 items-center rounded-full border border-zinc-200/90 bg-zinc-100/90 p-0.5 text-zinc-500 transition hover:border-zinc-300 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:border-zinc-600 cursor-pointer"
+>
+  <span class="sr-only">切换主题</span>
+  <!-- 太阳图标（左侧） -->
+  <span class="flex h-5.5 w-5.5 items-center justify-center">
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+    </svg>
+  </span>
+  <!-- 月亮图标（右侧） -->
+  <span class="flex h-5.5 w-5.5 items-center justify-center">
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  </span>
+  <!-- 滑动圆点 -->
+  <span
+    class="pointer-events-none absolute left-0.5 h-5.5 w-5.5 rounded-full bg-white shadow-xs transition-transform duration-200 dark:translate-x-5 dark:bg-zinc-200"
+    aria-hidden="true"
+  ></span>
+</button>
+
+<script>
+  const buttons = document.querySelectorAll('[data-theme-toggle]');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextIsDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', nextIsDark);
+      localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');
+    });
+  });
+</script>

@@ -1,0 +1,171 @@
+---
+import type { Project } from '../data/projects';
+import { ui, type Locale } from '../i18n/ui';
+import ProjectIcon from './ProjectIcon.astro';
+
+interface Props {
+  project: Project;
+  locale?: Locale;
+}
+
+const { project, locale = 'zh' } = Astro.props;
+const tb = ui[locale].bento;
+
+const aiQuotaRows = [
+  { name: 'Gemini', meta: tb.geminiMeta, width: 'w-[82%]' },
+  { name: 'Flow', meta: tb.flowMeta, width: 'w-[68%]' },
+  { name: 'Colab', meta: tb.colabMeta, width: 'w-[54%]' },
+  { name: 'Antigravity', meta: tb.antigravityMeta, width: 'w-[91%]' },
+];
+---
+
+{
+  project.slug === 'google-ai-hub' ? (
+    <!-- Google AI Hub 微缩权益看板 -->
+    <div class="relative w-full">
+      <div class="pointer-events-none absolute -inset-4 rounded-2xl bg-radial from-sky-500/20 via-sky-500/5 to-transparent blur-2xl opacity-75 transition duration-500 group-hover:opacity-100"></div>
+      <div
+        class="relative rounded-xl border border-zinc-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-md transition duration-300 group-hover:-translate-y-0.5 dark:border-zinc-700/70 dark:bg-zinc-950/85"
+      >
+        <div class="flex items-center justify-between border-b border-zinc-200/70 pb-2.5 dark:border-zinc-800/80">
+          <span class="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">
+            {tb.aiBoardTitle}
+          </span>
+          <span class="rounded-md bg-sky-500/12 px-1.5 py-0.5 font-mono text-[10px] font-medium text-sky-600 dark:text-sky-400">
+            AI Pro
+          </span>
+        </div>
+
+        <div class="mt-3 space-y-2.5">
+          {aiQuotaRows.map((row) => (
+            <div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-medium text-zinc-700 dark:text-zinc-200">{row.name}</span>
+                <span class="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">{row.meta}</span>
+              </div>
+              <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200/80 dark:bg-zinc-800/90">
+                <div
+                  class:list={[
+                    'h-full rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.55)] transition-all duration-500',
+                    row.width,
+                  ]}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  ) : project.slug === 'screenshot' ? (
+    <!-- Screenshot 微缩紫色框选画布与悬浮标注条 -->
+    <div class="relative mt-4 flex-1 overflow-hidden rounded-xl border border-violet-500/35 bg-gradient-to-b from-violet-500/12 via-violet-500/8 to-indigo-500/15 p-4 dark:border-violet-400/35 dark:from-violet-500/15 dark:via-violet-950/35 dark:to-indigo-950/30">
+      <div class="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60"></div>
+
+      <span class="absolute left-2 top-2 h-2 w-2 rounded-full bg-white ring-2 ring-violet-500 dark:bg-violet-100"></span>
+      <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-white ring-2 ring-violet-500 dark:bg-violet-100"></span>
+      <span class="absolute bottom-2 left-2 h-2 w-2 rounded-full bg-white ring-2 ring-violet-500 dark:bg-violet-100"></span>
+      <span class="absolute bottom-2 right-2 h-2 w-2 rounded-full bg-white ring-2 ring-violet-500 dark:bg-violet-100"></span>
+
+      <div class="relative flex h-full min-h-[126px] flex-col items-center justify-center gap-3.5">
+        <span class="rounded-md bg-violet-600 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white shadow-sm shadow-violet-500/30 dark:bg-violet-500">
+          840 × 520
+        </span>
+
+        <div
+          class="inline-flex items-center gap-1 rounded-xl border border-zinc-200/90 bg-white/95 px-2.5 py-1.5 text-zinc-700 shadow-md backdrop-blur-md transition duration-300 group-hover:scale-[1.03] dark:border-zinc-700/80 dark:bg-zinc-900/95 dark:text-zinc-200"
+        >
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-violet-500/12 text-violet-600 dark:text-violet-400">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+          </span>
+          <span class="flex h-6 w-6 items-center justify-center rounded-md font-serif text-xs font-bold">
+            T
+          </span>
+          <span class="flex h-6 w-6 items-center justify-center rounded-md">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="14" height="14" x="5" y="5" rx="2"></rect>
+            </svg>
+          </span>
+          <span class="flex h-6 w-6 items-center justify-center rounded-md">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 17v5"></path>
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+            </svg>
+          </span>
+          <span class="mx-0.5 h-3.5 w-px bg-zinc-200 dark:bg-zinc-700"></span>
+          <span class="px-1 font-mono text-[11px] font-semibold tracking-tight">GIF</span>
+        </div>
+      </div>
+    </div>
+  ) : project.slug === 'hotkey' ? (
+    <!-- Hotkey 实体感 3D 键帽 + 应用切换胶囊 -->
+    <div class="relative mt-5 flex flex-wrap items-center justify-between gap-4 pt-1">
+      <div class="flex items-center gap-2.5">
+        {['⌘', '⌥', 'B'].map((key) => (
+          <kbd
+            class="keycap-3d flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/30 bg-gradient-to-b from-white to-zinc-100 text-lg font-medium text-zinc-800 transition duration-200 group-hover:translate-y-0.5 dark:border-amber-400/25 dark:from-zinc-800 dark:to-zinc-900 dark:text-amber-100"
+          >
+            {key}
+          </kbd>
+        ))}
+      </div>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-white/90 px-3 py-2 shadow-xs dark:border-zinc-700/80 dark:bg-zinc-950/85">
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-[10px] font-bold text-white">
+          S
+        </span>
+        <span class="font-mono text-xs font-medium text-zinc-700 dark:text-zinc-200">
+          {tb.hotkeyAction}
+        </span>
+        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-indigo-500 text-[10px] font-bold text-white">
+          {tb.hotkeyTrans}
+        </span>
+      </div>
+    </div>
+  ) : project.slug === 'clipboard' ? (
+    <!-- Clipboard 三层悬浮剪贴板叠层 + 翡翠绿 ⌘P 角标 -->
+    <div class="relative flex w-full items-center justify-center py-2">
+      <div class="pointer-events-none absolute -right-2 -top-2 h-24 w-24 rounded-full bg-emerald-500/20 blur-2xl transition duration-500 group-hover:bg-emerald-500/30"></div>
+
+      <div class="relative w-full max-w-[230px]">
+        <div class="absolute inset-x-3 -bottom-2.5 h-10 rounded-xl border border-zinc-200/70 bg-zinc-100/80 transition duration-300 group-hover:translate-y-1 dark:border-zinc-800 dark:bg-zinc-900/60"></div>
+        <div class="absolute inset-x-1.5 -bottom-1.5 h-12 rounded-xl border border-zinc-200/80 bg-zinc-50/90 transition duration-300 group-hover:translate-y-0.5 dark:border-zinc-700/80 dark:bg-zinc-900/80"></div>
+
+        <div class="relative rounded-xl border border-zinc-200/90 bg-white p-3.5 shadow-sm transition duration-300 group-hover:-translate-y-0.5 dark:border-zinc-700/80 dark:bg-zinc-950/95">
+          <span class="absolute -right-2.5 -top-2.5 inline-flex h-7 items-center justify-center rounded-lg bg-emerald-500 px-2 font-mono text-[11px] font-bold text-zinc-950 shadow-[0_0_20px_rgba(16,185,129,0.5)]">
+            ⌘P
+          </span>
+
+          <div class="truncate font-mono text-[11px] text-zinc-800 dark:text-zinc-200">
+            swift build -c release
+          </div>
+
+          <div class="mt-2.5 flex items-center gap-2.5 rounded-lg border border-zinc-200/70 bg-zinc-50 p-1.5 dark:border-zinc-800 dark:bg-zinc-900/90">
+            <div class="h-7 w-10 shrink-0 rounded-md bg-gradient-to-br from-emerald-400/50 via-teal-500/40 to-sky-500/50"></div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="h-1.5 w-4/5 rounded-full bg-zinc-300 dark:bg-zinc-700"></div>
+              <div class="h-1.5 w-3/5 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+            </div>
+          </div>
+
+          <div class="mt-2.5 truncate font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+            https://kirkdev.cn
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="mt-4 flex items-center justify-between rounded-xl border border-zinc-200/70 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/60">
+      <ProjectIcon icon={project.icon} name={project.name} accent={project.accent} size="md" />
+      <div class="flex flex-wrap justify-end gap-1.5">
+        {project.highlights.map((item) => (
+          <span class="rounded-md border border-zinc-200/80 bg-white px-2 py-0.5 text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,83 @@
+---
+import { siteConfig } from '../config/site';
+import { ui, withLocalePath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'zh' } = Astro.props;
+const t = ui[locale];
+
+const currentYear = new Date().getFullYear();
+const yearRange =
+  currentYear > siteConfig.copyrightStartYear
+    ? `${siteConfig.copyrightStartYear}–${currentYear}`
+    : `${siteConfig.copyrightStartYear}`;
+const { icp, icpUrl, psb, psbUrl, showPsbPlaceholder } = siteConfig.filing;
+---
+
+<footer class="mt-20 border-t border-zinc-200/60 dark:border-zinc-800/60">
+  <div class="mx-auto flex max-w-5xl flex-col items-center gap-3 px-4 py-10 text-center text-xs text-zinc-500 sm:px-6 dark:text-zinc-500">
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="font-mono font-medium text-zinc-700 dark:text-zinc-300">
+        {siteConfig.domain}
+      </span>
+      <span class="text-zinc-300 dark:text-zinc-700">·</span>
+      <span>© {yearRange} {siteConfig.name}</span>
+      <span class="text-zinc-300 dark:text-zinc-700">·</span>
+      <a
+        href={withLocalePath('/about', locale)}
+        class="transition hover:text-zinc-900 dark:hover:text-zinc-200"
+      >
+        {t.footer.about}
+      </a>
+      <a
+        href={siteConfig.author.githubOrgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition hover:text-zinc-900 dark:hover:text-zinc-200"
+      >
+        GitHub
+      </a>
+    </div>
+
+    {(icp || psb || showPsbPlaceholder) && (
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-zinc-400 dark:text-zinc-500">
+        {icp && (
+          <a
+            href={icpUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition hover:text-zinc-700 dark:hover:text-zinc-300"
+          >
+            {icp}
+          </a>
+        )}
+
+        {psb ? (
+          <a
+            href={psbUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 transition hover:text-zinc-700 dark:hover:text-zinc-300"
+          >
+            <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+            </svg>
+            <span>{psb}</span>
+          </a>
+        ) : (
+          showPsbPlaceholder && (
+            <span class="inline-flex items-center gap-1 text-zinc-400/80 dark:text-zinc-600">
+              <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+              </svg>
+              <span>{t.footer.psbPending}</span>
+            </span>
+          )
+        )}
+      </div>
+    )}
+  </div>
+</footer>

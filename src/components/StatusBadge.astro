@@ -1,0 +1,23 @@
+---
+import { statusMeta, type ProjectStatus } from '../data/projects';
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  status: ProjectStatus;
+  locale?: Locale;
+}
+
+const { status, locale = 'zh' } = Astro.props;
+const meta = statusMeta[status];
+const label = ui[locale].status[status];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset',
+    meta.badgeClass,
+  ]}
+>
+  <span class:list={['h-1.5 w-1.5 rounded-full', meta.dotClass]} aria-hidden="true"></span>
+  {label}
+</span>
