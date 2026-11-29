@@ -35,12 +35,17 @@
 </button>
 
 <script>
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
   const buttons = document.querySelectorAll('[data-theme-toggle]');
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextIsDark = !document.documentElement.classList.contains('dark');
       document.documentElement.classList.toggle('dark', nextIsDark);
-      localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');
+      if (nextIsDark === mq.matches) {
+        localStorage.removeItem('theme');
+      } else {
+        localStorage.setItem('theme', nextIsDark ? 'dark' : 'light');
+      }
     });
   });
 </script>
