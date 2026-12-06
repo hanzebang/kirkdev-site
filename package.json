@@ -12,6 +12,7 @@
     "check": "python3 scripts/check-public-content.py && ASTRO_TELEMETRY_DISABLED=1 astro build && python3 scripts/check-public-content.py --dist",
     "release": "bash scripts/release.sh",
     "deploy": "bash scripts/deploy.sh",
+    "https": "bash scripts/https.sh",
     "astro": "astro"
   },
   "dependencies": {

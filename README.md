@@ -32,6 +32,7 @@ pnpm build      # 构建纯静态产物（输出至 dist/）
 pnpm preview    # 预览构建产物
 pnpm release    # 确认发版：更新版本号、打 tag 并推送触发 GitHub Release 产物归档（支持 --dry-run）
 pnpm run deploy # 交互式部署至 ECS：默认拉取最新 GitHub Release 产物、SHA256 校验并确认 (y/N) 后上线验收
+pnpm https add  # 为域名在 ECS 上一键配置 Nginx HTTPS、申请 Certbot 证书并校验自动续期
 ```
 
 ---

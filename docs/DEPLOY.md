@@ -22,34 +22,24 @@ CERT_NAME=example.com-web
 
 可使用独立发布账号或 `root` 登录 ECS（脚本通过 `/var/www/<站点目录>` 与 `.kirk-static-deploy-v1` 标记限定操作范围）。用 Node ≥22.12、pnpm 10 构建；不必升级到 pnpm 11。
 
-## 1. 首次上站：先核对现有 Nginx 和证书
+## 1. 首次上站：一键配置 HTTPS 与自动续期
 
-在 Mac 执行 `bash scripts/deploy.sh nginx`，只在本地产生 `.local/nginx/` 内的配置。
+如果 ECS 上已装好 Nginx 和 Certbot（且域名 DNS 已解析到 ECS），可以直接在 Mac 上运行一键配置脚本（支持 `y/N` 确认、失败自动回滚、只操作本站独立配置）：
 
-以下操作由你在 ECS 上手动执行：
+```bash
+# 为指定域名（或省略域名，默认读取 .local/deploy.env 的 SITE_HOST）配置 HTTPS 与自动续期
+pnpm https add kirkdev.cn
 
-1. 核对 DNS、公网 IP、入站 TCP 80/443、备案接入。用 `sudo nginx -T` 确认活动配置的 include 目录，并确认主域名及 www 没有被现有 vhost 占用。用 `sudo certbot certificates` 查是否已有专用证书，**不要复用或修改邮箱证书**。如果相同域名已用于 Webmail 或现有站点，先停下来决定如何合并，不叠加同名 vhost。若这台机子的 HTTP/HTTPS 使用特定监听地址，或域名有 AAAA，先按现有配置调整模板中的监听地址；模板默认 IPv4。
-2. 只在你确认 `WEB_ROOT` 是一个尚不存在的专用目录时新建它。将下方占位值替换为本机配置（Linux GNU 工具，`flock` 来自 util-linux）。不要对现有站点或邮件目录执行命令：
+# 仅预检与查看配置摘要，不修改 ECS
+pnpm https add kirkdev.cn --dry-run
 
-   ```bash
-   test ! -e /var/www/example-site && test ! -L /var/www/example-site &&
-     sudo install -d -m 0755 -o site-deploy /var/www/example-site /var/www/example-site/releases &&
-     sudo install -d -m 0755 /var/www/example-site/acme &&
-     sudo install -m 0644 /dev/null /var/www/example-site/.kirk-static-deploy-v1
-   ```
+# 查看远端证书有效期与自动续期 timer 状态
+pnpm https status kirkdev.cn
+```
 
-3. 把生成的 `bootstrap.conf` 安装成一个**独立的新 vhost**，第一次不要覆盖任何现有文件。运行 `sudo nginx -t`，**也看有无 conflicting server name 等警告**；没有冲突再手动 graceful reload（例如 `sudo nginx -s reload`，若实例由特定 service 管理则用该实例的 reload）。不要 restart。将测试文件放到 `WEB_ROOT/acme/.well-known/acme-challenge/`，确认两个域名（如果启用 www）都能从外网通过 HTTP 取到它。
-4. 如没有这个专用证书，将生成的 `issue-cert.sh` 拷到 ECS，审阅后手动运行 `sudo sh issue-cert.sh --apply`。它只在该专用证书尚不存在时申请，不安装证书或改 Nginx。等价的命令示例（不用 www 时删第二个 `-d`）：
+脚本会自动完成：检查 ECS 环境 → 写入临时 HTTP ACME 配置 → 用 `certbot certonly --webroot` 申请专用证书（不碰其他域名/邮箱证书）→ 切换为正式 HTTPS + 301 跳转配置 → 检查并补齐 Nginx 重载 hook → 执行 `certbot renew --dry-run` 验证自动续期 → 外部 HTTPS 验收。
 
-   ```bash
-   sudo certbot certonly --webroot -w /var/www/example-site/acme --cert-name example.com-web -d example.com -d www.example.com
-   ```
-
-   不用 `--standalone` 或 `--nginx`，不让 Certbot 停 Nginx 或修改现有站点。保留 ACME 的 HTTP location 供续期。如果已有专用证书，先核对其覆盖域名、续期方式及实际路径，不重复申请。
-5. 用 `site.conf` 替换**刚才自己的** bootstrap vhost，保留自己的备份。再 `sudo nginx -t`，确认无冲突才 graceful reload。测试失败先恢复本站配置，不动其他 vhost。若机器的 Nginx 配置限制可跟随的软链，需确认允许 Nginx 读取本站的 `current`，不要为此修改全局配置。
-6. 查已有 Certbot 续期任务；不要创建重复的定时器。仅在它没有适用的 Nginx reload hook 时，才把生成的 `renew-hook.sh` 以 root 所有、0755 权限装到既有 deploy hooks 目录下的独立文件。它只对本站专用证书生效；若 Nginx 由非默认实例管理，先改成该实例的测试/reload 命令。用 `sudo certbot renew --cert-name example.com-web --dry-run` 验证本站续期，不对邮箱证书发起试跑。配置首次上线与重新加载不属于日常部署操作。
-
-站点切换前 HTTPS 可以暂时没有内容；可先上传并激活首个版本，再替换 TLS vhost。
+若需手动离线生成模板审阅，仍可运行 `bash scripts/deploy.sh nginx` 在本地生成 `.local/nginx/` 内的配置文件。
 
 ## 2. 日常从 Mac 部署
 
