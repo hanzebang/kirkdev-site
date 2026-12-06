@@ -99,8 +99,8 @@ export const siteConfig = {
   filing: {
     icp: '浙ICP备2026061467号-2',
     icpUrl: 'https://beian.miit.gov.cn/',
-    psb: '',
-    psbUrl: 'https://beian.mps.gov.cn/#/query/webSearch',
+    psb: '浙公网安备33018302002236号',
+    psbUrl: 'https://beian.mps.gov.cn/#/query/webSearch?code=33018302002236',
     showPsbPlaceholder: false,
   } satisfies FilingConfig,
 } as const;
