@@ -74,7 +74,7 @@ fetch_github_release() {
   fi
 
   [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
-    die "版本号格式不合法：$tag（应为 vX.Y.Z，例如 v0.0.2）"
+    die "版本号格式不合法：${tag}（应为 vX.Y.Z，例如 v0.0.2）"
 
   local archive="kirkdev-site-${tag}.tar.gz"
   umask 077
@@ -188,7 +188,7 @@ cmd_deploy() {
   local action_desc="上传归档 -> 原子切换 current -> 线上路由/TLS 验收"
   local init_note="已就绪"
   if [[ $remote_init == "no" ]]; then
-    init_note="尚未创建（确认后自动初始化 $WEB_ROOT）"
+    init_note="尚未创建（确认后自动初始化 ${WEB_ROOT}）"
     action_desc="自动创建站点目录 -> 上传归档 -> 原子切换 current -> 线上路由/TLS 验收"
   elif [[ $remote_exists == "yes" ]]; then
     action_desc="远端已存在该版本，直接原子切换 current -> 线上路由/TLS 验收"
