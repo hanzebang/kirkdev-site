@@ -5,7 +5,7 @@ export const ui = {
     htmlLang: 'zh-CN',
     siteTitle: 'Kirk Dev — 打造顺手的 AI 与原生效率工具',
     siteDescription:
-      'Kirk 的个人开发者品牌主页与作品集官网，集中展示 kirktools 组织下的 Chrome 插件、macOS 原生应用与开源工具。',
+      'Kirk 的个人开发者品牌主页与作品集官网，集中展示 kirktools 组织下的 Chrome 插件、macOS 原生应用、CLI 工具、Agent Skill 与开源工具。',
     nav: {
       projects: '作品',
       about: '关于',
@@ -33,10 +33,17 @@ export const ui = {
       antigravityMeta: '配额 · 91%',
       hotkeyAction: '切换 / 隐藏',
       hotkeyTrans: '译',
+      skillPipeline: '子代理隔离 · 原图归档',
+      skillTags: ['文生图', '多轮改图', 'Veo 视频'],
+      certupLine1: '✓ HTTP-01 无侵入签发完成',
+      certupLine2: '✓ nginx -t 校验通过 · 已重载',
+      certupLine3: '✓ HTTPS 200 · systemd 自动续期',
     },
     category: {
       'chrome-extension': 'Chrome 插件',
       app: 'macOS 应用',
+      cli: 'CLI 工具',
+      'agent-skill': 'Agent Skill',
       'swift-package': 'Swift Package',
       tool: '效率工具',
       experiment: '实验项目',
@@ -87,19 +94,19 @@ export const ui = {
       eyebrow: 'About',
       greeting: '你好，我是 Kirk',
       role: '独立开发者 · 工具构建者',
-      bio1: '专注于构建轻量、克制、顺手的 AI 与日常效率工具，涵盖 Chrome 浏览器扩展、原生 macOS 应用及共享 Swift Package。',
+      bio1: '专注于构建轻量、克制、顺手的 AI 与日常效率工具，涵盖 Chrome 浏览器扩展、原生 macOS 应用、CLI 工具、Agent Skill 及共享 Swift Package。',
       bio2: '这个站点既是我的个人开发者作品集，也是各个项目的官方介绍页与隐私政策承载页。未来还会逐步拓展更多创意实验项目，并在独立子域名分享技术笔记。',
       focusTitle: '关注方向',
       focusAreas: [
         {
-          title: 'AI 工具与工作流',
+          title: 'AI 工具与 Agent 工作流',
           description:
-            '围绕主流大模型与 AI 生态，打造减少上下文切换、提升日常使用效率的实用插件与小工具。',
+            '围绕主流大模型与 AI 生态，打造减少上下文切换、复用本地能力的实用插件、Agent Skill 与小工具。',
         },
         {
-          title: '原生 macOS 与浏览器扩展',
+          title: '原生 macOS、浏览器扩展与 CLI',
           description:
-            '基于 Swift / SwiftUI / AppKit 与 Manifest V3，构建轻量、无侵入、本地优先的效率应用。',
+            '基于 Swift / SwiftUI / AppKit、Manifest V3 与零依赖 Node.js，构建轻量、无侵入、本地优先的效率工具。',
         },
         {
           title: '独立应用与极简体验',
@@ -119,7 +126,7 @@ export const ui = {
       orgs: {
         kirktools: {
           label: '效率与 AI 工具',
-          description: 'Chrome 插件、原生 macOS 应用与日常提效开源工具。',
+          description: 'Chrome 插件、原生 macOS 应用、CLI 工具与 Agent Skill 等开源工具。',
         },
         kirkplay: {
           label: '创意与实验项目',
@@ -144,7 +151,7 @@ export const ui = {
     htmlLang: 'en',
     siteTitle: 'Kirk Dev — Crafting Native & AI Productivity Tools',
     siteDescription:
-      "Kirk's indie developer homepage & portfolio featuring open-source Chrome extensions, native macOS apps, and Swift packages under kirktools.",
+      "Kirk's indie developer homepage & portfolio featuring open-source Chrome extensions, native macOS apps, CLI tools, Agent Skills, and Swift packages under kirktools.",
     nav: {
       projects: 'Projects',
       about: 'About',
@@ -172,10 +179,17 @@ export const ui = {
       antigravityMeta: 'Cap · 91%',
       hotkeyAction: 'Focus / Hide',
       hotkeyTrans: 'A',
+      skillPipeline: 'Subagent · Original Archive',
+      skillTags: ['Text-to-Image', 'Multi-Turn', 'Veo Video'],
+      certupLine1: '✓ HTTP-01 non-invasive cert issued',
+      certupLine2: '✓ nginx -t passed · reloaded',
+      certupLine3: '✓ HTTPS 200 · systemd timer active',
     },
     category: {
       'chrome-extension': 'Chrome Extension',
       app: 'macOS App',
+      cli: 'CLI Tool',
+      'agent-skill': 'Agent Skill',
       'swift-package': 'Swift Package',
       tool: 'Utility',
       experiment: 'Experiment',
@@ -226,19 +240,19 @@ export const ui = {
       eyebrow: 'About',
       greeting: "Hi, I'm Kirk",
       role: 'Indie Developer · Toolmaker',
-      bio1: 'I build lightweight, restrained, local-first AI and productivity tools—spanning Chrome extensions, native macOS apps, and shared Swift packages.',
+      bio1: 'I build lightweight, restrained, local-first AI and productivity tools—spanning Chrome extensions, native macOS apps, CLI utilities, Agent Skills, and shared Swift packages.',
       bio2: 'This site serves as my personal portfolio as well as the official landing and privacy policy hub for each project. More creative experiments and technical notes are on the way.',
       focusTitle: 'Focus Areas',
       focusAreas: [
         {
-          title: 'AI Tools & Workflows',
+          title: 'AI Tools & Agent Workflows',
           description:
-            'Focused utilities around modern AI ecosystems that reduce context switching and make everyday usage effortless.',
+            'Focused utilities and Agent Skills around modern AI ecosystems that reduce context switching and make everyday usage effortless.',
         },
         {
-          title: 'Native macOS & Browser Extensions',
+          title: 'Native macOS, Extensions & CLIs',
           description:
-            'Built with Swift, SwiftUI, AppKit, and Manifest V3—lightweight, non-intrusive, and local-first.',
+            'Built with Swift, SwiftUI, AppKit, Manifest V3, and zero-dependency Node.js—lightweight, non-invasive, and local-first.',
         },
         {
           title: 'Minimal Craft & Keyboard-First UX',
@@ -258,7 +272,7 @@ export const ui = {
       orgs: {
         kirktools: {
           label: 'AI & Productivity Tools',
-          description: 'Open-source Chrome extensions, native macOS apps, and daily utilities.',
+          description: 'Open-source Chrome extensions, native macOS apps, CLI tools, and Agent Skills.',
         },
         kirkplay: {
           label: 'Creative Experiments',

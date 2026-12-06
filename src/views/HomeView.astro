@@ -18,13 +18,13 @@ const productProjects = localizedProjects.filter((p) => p.category !== 'swift-pa
 const packageProjects = localizedProjects.filter((p) => p.category === 'swift-package');
 
 function getBentoSpan(slug: string): string {
-  if (slug === 'google-ai-hub') return 'md:col-span-7';
-  if (slug === 'screenshot') return 'md:col-span-5';
+  if (slug === 'google-ai-hub' || slug === 'certup') return 'md:col-span-7';
+  if (slug === 'screenshot' || slug === 'gemini-web-skill') return 'md:col-span-5';
   return 'md:col-span-6';
 }
 
 function isHorizontalCard(slug: string): boolean {
-  return slug === 'google-ai-hub' || slug === 'clipboard';
+  return slug === 'google-ai-hub' || slug === 'clipboard' || slug === 'certup';
 }
 ---
 
@@ -146,7 +146,7 @@ function isHorizontalCard(slug: string): boolean {
                       </span>
                     </div>
 
-                    {project.slug === 'hotkey' && (
+                    {(project.slug === 'hotkey' || project.slug === 'gemini-web-skill') && (
                       <p class="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
                         {project.tagline}
                       </p>

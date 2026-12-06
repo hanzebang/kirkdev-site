@@ -4,16 +4,18 @@
 
 你好，我是 **Kirk**，一名关注 **AI 工具与原生效率应用** 的独立开发者。
 
-我喜欢把日常高频痛点打磨成轻量、克制、顺手的小工具——坚持**本地优先、最小权限、零追踪**，涵盖 Chrome 浏览器扩展、原生 macOS 应用以及共享 Swift Package。
+我喜欢把日常高频痛点打磨成轻量、克制、顺手的小工具——坚持**本地优先、最小权限、零追踪**，涵盖 Chrome 浏览器扩展、原生 macOS 应用、CLI 工具、Agent Skill 以及共享 Swift Package。
 
 ## 开源作品
 
 | 项目 | 类型 | 简介 | 仓库 |
 | :--- | :--- | :--- | :--- |
-| **Google AI Hub** | Chrome 插件 | Google AI 全档位权益与用量汇总看板，纯本地运行、零凭据上传 | [kirktools/google-ai-hub](https://github.com/kirktools/google-ai-hub) |
+| **Google AI Hub** | Chrome 插件 | Google AI 全档位权益与用量汇总看板（可选配套 macOS 菜单栏 App 与 AGY 插件），纯本地运行、零凭据上传 | [kirktools/google-ai-hub](https://github.com/kirktools/google-ai-hub) |
 | **Screenshot** | macOS 应用 | 原生 Mac 截图、滚动长图、GIF 录制、原位标注与本机 OCR | [kirktools/screenshot](https://github.com/kirktools/screenshot) |
 | **Hotkey** | macOS 应用 | 原生菜单栏全局快捷键与应用切换工具，支持划词翻译等原生插件 | [kirktools/hotkey](https://github.com/kirktools/hotkey) |
 | **Clipboard** | macOS 应用 | 原生菜单栏剪贴板历史与长期收藏工具，键盘优先、自动跳过敏感内容 | [kirktools/clipboard](https://github.com/kirktools/clipboard) |
+| **gemini-web-skill** | Agent Skill | 复用已登录 Chrome 驱动 Gemini 网页版文生图、多轮改图与 Veo 视频生成并原图归档 | [kirktools/gemini-web-skill](https://github.com/kirktools/gemini-web-skill) |
+| **certup** | CLI 工具 | 轻量、无侵入、可回滚的 Linux 服务器 HTTPS 证书与 Nginx 站点自动化 CLI | [kirktools/certup](https://github.com/kirktools/certup) |
 | **KirkLogging** | Swift Package | 面向 macOS 14+ 的强脱敏本机结构化诊断日志包 | [kirktools/pkg-logging](https://github.com/kirktools/pkg-logging) |
 | **KirkTranslation** | Swift Package | 面向 macOS 的共享翻译引擎与双语联动 SwiftUI 组件 | [kirktools/pkg-translation](https://github.com/kirktools/pkg-translation) |
 

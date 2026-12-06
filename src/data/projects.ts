@@ -5,6 +5,8 @@ export type ProjectOrg = 'kirktools' | 'kirkplay';
 export type ProjectCategory =
   | 'chrome-extension'
   | 'app'
+  | 'cli'
+  | 'agent-skill'
   | 'swift-package'
   | 'tool'
   | 'experiment';
@@ -58,6 +60,7 @@ export interface Project {
     | 'package'
     | 'languages'
     | 'terminal'
+    | 'wand'
     | 'puzzle'
     | 'layers'
     | string;
@@ -161,6 +164,8 @@ export const accentMeta: Record<
 export const categoryLabels: Record<ProjectCategory, string> = {
   'chrome-extension': 'Chrome 插件',
   app: 'macOS 应用',
+  cli: 'CLI 工具',
+  'agent-skill': 'Agent Skill',
   'swift-package': 'Swift Package',
   tool: '效率工具',
   experiment: '实验项目',
@@ -170,62 +175,62 @@ export const projects: Project[] = [
   {
     slug: 'google-ai-hub',
     name: 'Google AI Hub',
-    tagline: 'Google AI 全档位权益与用量汇总 Chrome 插件',
+    tagline: 'Google AI 全档位权益与用量汇总看板（Chrome / macOS / AGY）',
     description:
-      'Google AI Hub 是一款纯本地运行的开源 Chrome Manifest V3 扩展。直接复用你浏览器里已有的 Google 登录态，一键将分散在 Google One、AI Studio / Cloud 赠金、Flow、Colab、Gemini、NotebookLM 与 Antigravity 的订阅权益和余量汇总到一个清爽的中文看板里，全程不离本机。',
+      'Google AI Hub 是一款纯本地运行的开源 Google AI 权益与用量看板，以 Chrome Manifest V3 扩展为核心，并可选配套原生 macOS 菜单栏 App 与 Antigravity（AGY）插件。直接复用浏览器里已有的 Google 登录态，一键汇总 Google One、AI Studio / Cloud 赠金、Flow、Colab、Gemini Apps、NotebookLM 与 Antigravity 余量，全程不离本机。',
     org: 'kirktools',
     category: 'chrome-extension',
     status: 'open-source',
     featured: true,
     accent: 'sky',
-    highlights: ['8 大权益看板', '自动识别套餐', '零凭据上传'],
+    highlights: ['8 大权益看板', 'macOS / AGY 配套', '零凭据上传'],
     icon: 'sparkles',
-    techStack: ['Chrome Extension', 'Manifest V3', 'TypeScript', 'MIT'],
+    techStack: ['Chrome MV3', 'TypeScript', 'macOS', 'AGY Plugin', 'MIT'],
     githubUrl: 'https://github.com/kirktools/google-ai-hub',
     websiteUrl: 'https://kirktools.github.io/google-ai-hub/',
     storeUrl: 'https://github.com/kirktools/google-ai-hub/releases/latest',
     features: [
       {
-        title: '自动识别全档位订阅套餐',
+        title: '自动识别全档位套餐与用量节奏',
         description:
-          '优先从 one.google.com 自动识别 Free / AI Plus / AI Pro / AI Ultra (5x / 20x) 套餐与每月重置日，自动匹配对应权益清单并支持手动校准。',
+          '优先从 one.google.com 自动识别 Free / AI Plus / AI Pro / AI Ultra (5x / 20x) 套餐与每月重置日，并按重置周期标注用量预留与透支节奏。',
       },
       {
         title: '8 大权益卡片全景看板',
         description:
-          '覆盖 Google One 云盘、Cloud 赠金、Google Flow、Colab 计算单元、Gemini、NotebookLM、Antigravity 与生态福利，支持折叠、排序与防浪费提醒。',
+          '覆盖 Google One 云盘、Cloud 赠金、Google Flow、Colab 计算单元、Google Gemini Apps（网页/App/桌面端共用额度）、NotebookLM、Antigravity 与生态福利，支持折叠、排序与手动校准。',
       },
       {
-        title: '一键同步与低频定时刷新',
+        title: '可选 macOS 菜单栏与 AGY 插件',
         description:
-          '支持一键静默同步与基于 chrome.alarms 的低频定时刷新（1~12 小时可调或关闭），日常访问对应站点时也会顺路更新本地缓存。',
+          '提供原生 macOS 菜单栏 App 与 Antigravity 侧边栏插件，优先通过本机 agy 实时读取 Antigravity 额度并展示运行态呼吸提示，绑定桌面共享桥后可合并查看全平台快照。',
       },
       {
-        title: '零凭据接触、零数据上传',
+        title: '一键同步、零凭据接触',
         description:
-          '不要求输入账号密码或 API Key，不申请 cookies 权限，不接入任何第三方埋点，所有缓存仅保存在浏览器本地。',
+          '支持一键静默同步、chrome.alarms 低频定时刷新与顺路被动更新；不要求账号密码或 API Key，不申请 cookies 权限，所有缓存仅保存在本机。',
       },
     ],
     screenshots: [
       {
         title: '全档位权益与用量看板',
-        caption: '一屏查看 8 大 Google AI 权益余量、重置倒计时与月度防浪费提醒（截图待补充）。',
+        caption: '一屏查看 8 大 Google AI 权益余量、用量节奏提示与月度防浪费提醒。',
       },
       {
-        title: '设置、校准与 JSON 本地备份',
-        caption: '支持浅色/深色主题、单卡手动校准以及纯本地 JSON 导入导出（截图待补充）。',
+        title: 'macOS 菜单栏与 AGY 桌面看板',
+        caption: '可选配套原生 macOS 菜单栏 App 与 Antigravity 插件，实时查看额度与运行态。',
       },
     ],
     installSteps: [
-      '前往 GitHub Releases 下载最新预构建包 google-ai-hub-chrome.zip 并解压，或克隆仓库后执行 pnpm install && pnpm build。',
-      '在 Chrome 地址栏打开 chrome://extensions/，开启右上角的「开发者模式」。',
-      '点击「加载已解压的扩展程序」，选择解压目录（或构建输出的 dist 目录）即可完成安装。',
+      '前往 GitHub Releases 下载最新预构建包 google-ai-hub-chrome.zip 并解压（或直接让 AI 助手按官网 install.md 协助安装）。',
+      '在 Chrome 地址栏打开 chrome://extensions/，开启右上角「开发者模式」，点击「加载已解压的扩展程序」并选择含 manifest.json 的目录。',
       '点击工具栏中的 Google AI Hub 图标，首次打开将自动触发「一键同步」并汇总当前权益。',
+      '如需桌面看板，可在官网下载 macOS 菜单栏 App（DMG）或执行 agy plugin install 安装 AGY 插件，并在扩展设置中开启可选的「桌面共享」。',
     ],
     privacy: {
-      updatedAt: '2026-11-29',
+      updatedAt: '2026-12-07',
       summary:
-        'Google AI Hub 遵循「零凭据接触」「最小权限」与「纯本地运行」原则。本扩展不运营任何数据收集服务器，不会上传、出售或向第三方共享你的个人数据。',
+        'Google AI Hub 遵循「零凭据接触」「最小权限」与「纯本地运行」原则。本扩展及配套桌面组件不运营任何数据收集服务器，不会上传、出售或向第三方共享你的个人数据。',
       dataCollection:
         '本扩展不要求输入 Google 账号密码或 API Key，不申请 cookies 权限，也不收集任何个人身份信息或浏览历史。同步时仅在你本地浏览器中读取白名单 Google 官方页面已渲染的可见用量文本。',
       localStorage:
@@ -242,6 +247,10 @@ export const projects: Project[] = [
         {
           name: 'alarms',
           reason: '支持可选的低频定时自动同步（最低 1 小时，可随时关闭），避免高频轮询。',
+        },
+        {
+          name: 'nativeMessaging（可选，默认关闭）',
+          reason: '仅在你主动开启「桌面共享」绑定 macOS 菜单栏 App 或 AGY 插件时申请，本地桥接仅传递看板所需的用量数值，不包含邮箱、账号标签、备注或凭据。',
         },
       ],
       thirdParty:
@@ -279,7 +288,7 @@ export const projects: Project[] = [
       {
         title: '精致原位标注与文字编辑',
         description:
-          '内置箭头、矩形、圆形、实心打码与可重新编辑文字，支持角点缩放、手柄旋转以及字号与透明度调节。',
+          '内置箭头、矩形、圆形、实心打码与可重新编辑文字，支持矩形/椭圆移动与缩放、角点缩放、手柄旋转、字号透明度调节以及设置内开机自启。',
       },
       {
         title: '本机文字提取、翻译与 AI 识图',
@@ -345,9 +354,9 @@ export const projects: Project[] = [
           '为任意本机应用绑定全局快捷键（推荐 ⌘⌥ 前缀）：未运行时启动，后台时置前，前台再次按下即隐藏。',
       },
       {
-        title: '快捷键冲突检测与配置备份',
+        title: '快捷键冲突检测与开机自启',
         description:
-          '实时提示内部重复、系统快捷键与全局注册冲突；支持配置导入、导出以及上一份有效配置的自动恢复。',
+          '实时提示内部重复、系统快捷键与全局注册冲突；支持开机自启开关与登录项状态提示、配置导入导出以及上一份有效配置的自动恢复。',
       },
       {
         title: '原生外部插件扩展框架',
@@ -465,6 +474,154 @@ export const projects: Project[] = [
       ],
       thirdParty:
         '日常使用完全不联网。仅在你主动点击菜单栏「检查更新…」时连接 GitHub 官方发布接口获取版本清单。',
+    },
+  },
+  {
+    slug: 'gemini-web-skill',
+    name: 'gemini-web-skill',
+    tagline: '复用已登录 Chrome 驱动 Gemini 网页版生图、改图与 Veo 视频的 Agent Skill',
+    description:
+      'gemini-web-skill 是一款轻量、稳妥的开源 Agent Skill。通过本机已安装的 chrome-use 驱动你真实已登录的 Chrome 操作 gemini.google.com，直接消耗你的 Gemini App 订阅额度完成文生图、多轮改图/垫图与 Veo 视频生成，并按原图字节自动归档到本地工程目录，不走任何逆向 Cookie 或私有接口。',
+    org: 'kirktools',
+    category: 'agent-skill',
+    status: 'open-source',
+    featured: true,
+    accent: 'rose',
+    highlights: ['文生图 / 改图 / Veo', '子代理上下文隔离', '原图安全归档'],
+    icon: 'wand',
+    techStack: ['Agent Skill', 'chrome-use', 'Python 3', 'MIT'],
+    githubUrl: 'https://github.com/kirktools/gemini-web-skill',
+    websiteUrl: 'https://kirktools.github.io/gemini-web-skill/',
+    features: [
+      {
+        title: '文生图、多轮改图与 Veo 视频',
+        description:
+          '覆盖文生图、复用 conversation_url 多轮改图、本地参考图垫图以及网页版 Veo 生视频，默认原样归档下载字节与格式，不擅自压缩。',
+      },
+      {
+        title: '子代理隔离与 Prompt Cache 保护',
+        description:
+          '约定优先在子代理中执行浏览器交互，只向主编程对话回传状态、归档路径与对话链接，避免 DOM 快照污染上下文并保住缓存。',
+      },
+      {
+        title: '生成前查重与安全下载归档',
+        description:
+          '生成前自动检查目标文件是否已存在以避免浪费订阅额度；归档脚本通过下载前后快照比对与大小稳定校验，绝不误动无关旧文件。',
+      },
+      {
+        title: '零逆向、遇人机验证立即交还用户',
+        description:
+          '全程在本机运行，不提取或传输 Cookie/Token，不调用非官方私有接口；遇到登录墙、CAPTCHA 或额度耗尽时立即暂停交由你手动处理。',
+      },
+    ],
+    screenshots: [
+      {
+        title: '多轮生图与原图归档工作流',
+        caption: '在编程对话中直接调用，复用 Gemini 云端上下文迭代素材并安全归档到项目目录。',
+      },
+      {
+        title: '模块化会话与安全边界设计',
+        caption: '共享底层会话安全层与任务流解耦，预留 Deep Research、Canvas 与批量改写扩展位。',
+      },
+    ],
+    installSteps: [
+      '确保本机 Chrome 已登录 gemini.google.com，并已安装配置 chrome-use（运行 chrome-use doctor 验证连通）及 Python 3.9+。',
+      '推荐一键安装（自动识别 Antigravity、Claude Code、Codex、Cursor 等）：npx skills add kirktools/gemini-web-skill -g。',
+      '若无需 Node，可直接 git clone https://github.com/kirktools/gemini-web-skill.git 到 ~/.agents/skills/gemini-web-skill。',
+      '安装后即可在编程对话中自然调用，例如让 Agent 用 gemini-web-skill 生成头图并保存到指定项目路径。',
+    ],
+    privacy: {
+      updatedAt: '2026-12-07',
+      summary:
+        'gemini-web-skill 是纯本地运行的开源 Agent Skill 与 Python 标准库脚本，不提取、存储或上传你的 Google Cookie、Token 或账号凭据，也不含任何遥测统计。',
+      dataCollection:
+        '本 Skill 不运营任何服务器，不收集你的提示词、生成图片或浏览记录。所有操作均直接发生在你本机已登录的 Chrome 浏览器与 gemini.google.com 之间。',
+      localStorage:
+        '仅将你明确请求生成的媒体文件从本机下载目录安全移动/重命名到你指定的项目路径，不写入额外持久化数据库或隐藏缓存。',
+      permissions: [
+        {
+          name: '本机 chrome-use 浏览器控制',
+          reason: '用于在你真实已登录的 Chrome 标签页中操作 gemini.google.com 页面并下载原图，绝不绕过登录墙或人机验证。',
+        },
+        {
+          name: '下载目录与目标项目目录读写',
+          reason: '用于比对新下载文件快照、等待下载稳定并归档重命名到你指定的项目路径。',
+        },
+      ],
+      thirdParty:
+        '不含任何第三方统计或广告组件。使用 gemini.google.com 时适用 Google 的服务条款与隐私政策，本开源项目与 Google 无关联。',
+    },
+  },
+  {
+    slug: 'certup',
+    name: 'certup',
+    tagline: '轻量、无侵入、可回滚的 Linux HTTPS 证书与 Nginx 自动化 CLI',
+    description:
+      'certup（@kirktools/certup）是一款零运行时依赖的 Linux 服务器 HTTPS 证书与 Nginx 站点自动化 CLI。将临时 HTTP-01 bootstrap、certbot certonly --webroot、配置备份回滚与 systemd 自动续期固化为一条命令，不侵入式改写你手写的 Nginx 业务模板。',
+    org: 'kirktools',
+    category: 'cli',
+    status: 'open-source',
+    featured: true,
+    accent: 'cyan',
+    highlights: ['无侵入签发', 'nginx -t 原子回滚', '零运行时依赖'],
+    icon: 'terminal',
+    techStack: ['Node.js >= 22.12', 'TypeScript', 'Certbot', 'Nginx', 'MIT'],
+    githubUrl: 'https://github.com/kirktools/certup',
+    storeUrl: 'https://github.com/kirktools/certup/releases/latest',
+    features: [
+      {
+        title: '极简默认与模式自动推断',
+        description:
+          'sudo certup add example.com 默认走最安全的纯证书模式（不改动业务 Nginx 配置）；传入 --root 或 --proxy 自动生成静态站或反向代理 HTTPS 配置。',
+      },
+      {
+        title: '无侵入签发与原子配置回滚',
+        description:
+          '使用临时 HTTP-01 bootstrap + certbot certonly --webroot，修改站点配置前按时间戳备份，仅当 nginx -t 通过才重载，失败自动恢复原文件。',
+      },
+      {
+        title: '多发行版与全生命周期命令',
+        description:
+          '自动解析 nginx -T 识别站点目录（兼容 conf.d、sites-enabled、宝塔 vhost 等），内置 add、status、renew、remove 与 --dry-run 预检。',
+      },
+      {
+        title: '零运行时依赖与安全命令执行',
+        description:
+          '纯 Node.js 标准库实现，无常驻进程、无遥测埋点；所有外部命令通过参数数组直接调用，并对域名、路径与文件名执行严格白名单校验。',
+      },
+    ],
+    screenshots: [
+      {
+        title: '一条命令完成证书签发与续期',
+        caption: '支持纯证书、静态站点（--root）与反向代理（--proxy）三种模式，并附 --dry-run 变更预检。',
+      },
+      {
+        title: '证书状态检查与安全清理',
+        caption: '通过 certup status / renew / remove 统一查看到期时间、演练续期或仅移除 certup 托管配置。',
+      },
+    ],
+    installSteps: [
+      '前置条件：Linux 服务器已安装 Node.js >= 22.12 与 Nginx，目标域名已解析至本机且开放 TCP 80 / 443。',
+      '全局安装：npm install -g @kirktools/certup（或直接使用 sudo npx @kirktools/certup add example.com）。',
+      '签发前可先运行 sudo certup add example.com --dry-run 预检环境与变更摘要，确认无误后去掉 --dry-run 执行。',
+      '使用 sudo certup status 查看证书与 systemd 自动续期 timer 状态，或 sudo certup renew --dry-run 演练续期。',
+    ],
+    privacy: {
+      updatedAt: '2026-12-07',
+      summary:
+        'certup 是纯本地执行的开源命令行工具，运行结束即退出，无常驻守护进程，也不收集或上报任何服务器信息、域名或遥测数据。',
+      dataCollection:
+        '本工具不向作者或第三方分析平台发送任何数据。仅在调用 Certbot 签发/续期证书时由 Certbot 与 Let’s Encrypt ACME 服务通信，以及在启用探活校验时向你指定的域名发起本地 HTTP/HTTPS 检测。',
+      localStorage:
+        '仅在你本机 Linux 服务器上读写 Nginx 独立站点配置、时间戳备份文件、ACME 验证目录及 Certbot 证书文件，不修改主 nginx.conf。',
+      permissions: [
+        {
+          name: 'root / sudo 权限（Linux 服务器本机）',
+          reason: '用于读写 Nginx 站点配置、调用 nginx -t / reload、运行 certbot 与配置 systemd 自动续期 timer。',
+        },
+      ],
+      thirdParty:
+        '零第三方运行时 npm 依赖，不含任何统计或广告组件。证书签发遵循 Let’s Encrypt / Certbot 的服务条款。',
     },
   },
   {

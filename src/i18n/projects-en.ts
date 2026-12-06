@@ -18,51 +18,51 @@ export interface LocalizedProjectFields {
 
 export const projectEnTranslations: Record<string, LocalizedProjectFields> = {
   'google-ai-hub': {
-    tagline: 'Unified Google AI subscription benefits & quota dashboard for Chrome.',
+    tagline: 'Unified Google AI quota & benefits dashboard (Chrome / macOS / AGY).',
     description:
-      'Google AI Hub is an open-source, local-first Chrome Manifest V3 extension. Reusing your existing Chrome Google session with zero credentials entered, it gathers your Google One, AI Studio / Cloud credits, Flow, Colab, Gemini, NotebookLM, and Antigravity quotas into one clean dashboard—entirely on your device.',
-    highlights: ['8 Quota Cards', 'Auto Plan Detection', 'Zero Data Upload'],
+      'Google AI Hub is an open-source, local-first Google AI quota and benefits dashboard built around a Chrome Manifest V3 extension, with an optional native macOS menu bar app and Antigravity (AGY) plugin. Reusing your existing Chrome Google session with zero credentials entered, it gathers Google One, AI Studio / Cloud credits, Flow, Colab, Gemini Apps, NotebookLM, and Antigravity quotas—entirely on your device.',
+    highlights: ['8 Quota Cards', 'macOS & AGY Companion', 'Zero Data Upload'],
     features: [
       {
-        title: 'Automatic Plan Detection',
+        title: 'Auto Plan Detection & Usage Pace',
         description:
-          'Detects your Free, AI Plus, AI Pro, or AI Ultra (5x / 20x) tier and billing reset date automatically from one.google.com, with manual calibration fallback.',
+          'Detects your Free, AI Plus, AI Pro, or AI Ultra (5x / 20x) tier and billing reset date automatically from one.google.com, with cycle pace hints for reserve or overdraft.',
       },
       {
         title: '8-Card Ecosystem Dashboard',
         description:
-          'Tracks Google One storage, Cloud credits, Flow points, Colab Compute Units, Gemini, NotebookLM, Antigravity quotas, and perks in one sortable view.',
+          'Tracks Google One storage, Cloud credits, Flow points, Colab Compute Units, Google Gemini Apps (shared across web, app, and desktop), NotebookLM, Antigravity quotas, and perks.',
       },
       {
-        title: 'One-Click & Low-Frequency Sync',
+        title: 'Optional macOS Menu Bar & AGY Plugin',
         description:
-          'Supports one-click silent sync and optional hourly background refreshes via chrome.alarms, plus passive cache updates while you browse Google sites.',
+          'Pair with the native macOS menu bar app or Antigravity sidebar plugin to read live Antigravity quotas via local agy CLI, show active breathing indicators, and view shared snapshots.',
       },
       {
-        title: 'Zero Credentials, Zero Uploads',
+        title: 'One-Click Sync, Zero Credentials',
         description:
-          'Never asks for passwords or API keys, requests no cookies permission, and includes no third-party analytics. All cached data stays in local storage.',
+          'Supports one-click silent sync, hourly chrome.alarms refreshes, and passive updates while browsing; never asks for passwords, API keys, or cookies permission.',
       },
     ],
     screenshots: [
       {
         title: 'Unified Quota & Tier Dashboard',
-        caption: 'Monitor all 8 Google AI benefit cards, reset countdowns, and monthly reminders.',
+        caption: 'Monitor all 8 Google AI benefit cards, usage pace hints, and monthly reminders.',
       },
       {
-        title: 'Calibration & Local JSON Backup',
-        caption: 'Supports light/dark themes, manual per-card calibration, and local JSON export/import.',
+        title: 'macOS Menu Bar & AGY Companion',
+        caption: 'Optional native macOS menu bar app and Antigravity plugin with live quota and status.',
       },
     ],
     installSteps: [
-      'Download google-ai-hub-chrome.zip from GitHub Releases and unzip it, or clone the repo and run pnpm install && pnpm build.',
-      'Open chrome://extensions/ in Chrome and enable "Developer mode" in the top right.',
-      'Click "Load unpacked" and select the extracted folder (or dist/ directory).',
+      'Download google-ai-hub-chrome.zip from GitHub Releases and unzip it (or let an AI assistant install it using install.md on the project website).',
+      'Open chrome://extensions/ in Chrome, enable "Developer mode", click "Load unpacked", and select the folder containing manifest.json.',
       'Click the Google AI Hub toolbar icon to trigger your first one-click sync.',
+      'Optionally download the macOS menu bar DMG from the website or install the AGY plugin via agy plugin install, then enable Desktop Sharing in settings.',
     ],
     privacy: {
       summary:
-        'Google AI Hub follows strict zero-credential, minimal-permission, and local-only principles. It operates no remote data collection servers and never sells or shares user data.',
+        'Google AI Hub follows strict zero-credential, minimal-permission, and local-only principles. Neither the extension nor its optional desktop companions operate remote data collection servers.',
       dataCollection:
         'The extension never asks for Google passwords or API keys, requests no cookies permission, and collects no personal data or browsing history. Syncing only reads visible quota text from whitelisted official Google pages locally inside your browser.',
       localStorage:
@@ -79,6 +79,10 @@ export const projectEnTranslations: Record<string, LocalizedProjectFields> = {
         {
           name: 'alarms',
           reason: 'Enables optional low-frequency background refreshes (minimum 1-hour interval, can be disabled anytime).',
+        },
+        {
+          name: 'nativeMessaging (Optional, Off by Default)',
+          reason: 'Requested only if you enable Desktop Sharing to bridge local quota snapshots to the macOS menu bar app or AGY plugin; excludes emails, account labels, notes, and credentials.',
         },
       ],
       thirdParty:
@@ -104,7 +108,7 @@ export const projectEnTranslations: Record<string, LocalizedProjectFields> = {
       {
         title: 'Polished In-Place Annotation',
         description:
-          'Arrows, rectangles, ovals, solid redaction, and re-editable text with corner scaling, rotation handles, font size, and opacity controls.',
+          'Arrows, movable/resizable rectangles and ovals, solid redaction, and re-editable text with corner scaling, rotation handles, font size, opacity controls, and launch-at-login support.',
       },
       {
         title: 'Local OCR, Translation & Optional AI',
@@ -157,9 +161,9 @@ export const projectEnTranslations: Record<string, LocalizedProjectFields> = {
           'Bind global shortcuts (recommended ⌘⌥ prefix) to any app: opens when closed, brings to front when backgrounded, hides when pressed again.',
       },
       {
-        title: 'Conflict Detection & Config Backup',
+        title: 'Conflict Detection & Launch at Login',
         description:
-          'Detects duplicate bindings, system shortcuts, and registration conflicts; supports config import/export and automatic fallback to the last valid config.',
+          'Detects duplicate bindings, system shortcuts, and registration conflicts; supports launch-at-login with status feedback, config import/export, and automatic fallback.',
       },
       {
         title: 'Extensible Native Plugin Framework',
@@ -263,6 +267,130 @@ export const projectEnTranslations: Record<string, LocalizedProjectFields> = {
       ],
       thirdParty:
         'Completely offline during normal use. Connects to GitHub Releases only when you manually trigger "Check for Updates…".',
+    },
+  },
+  'gemini-web-skill': {
+    tagline: 'Agent Skill driving logged-in Chrome for Gemini image, edit, and Veo video workflows.',
+    description:
+      'gemini-web-skill is a lightweight, open-source Agent Skill that drives your real, logged-in Chrome via chrome-use on gemini.google.com—spending your Gemini App subscription quota to generate images, iterate with reference uploads, and create Veo videos archived losslessly to local project paths with zero reverse-engineered cookies or private APIs.',
+    highlights: ['Image / Edit / Veo', 'Subagent Isolation', 'Safe Original Archive'],
+    features: [
+      {
+        title: 'Text-to-Image, Multi-Turn Edit & Veo',
+        description:
+          'Generates images, reuses conversation_url for multi-turn edits with local reference uploads, and creates Veo videos—archiving original downloaded bytes without silent compression.',
+      },
+      {
+        title: 'Subagent Context & Prompt Cache Protection',
+        description:
+          'Designed to run browser steps inside an isolated subagent and return only status, saved paths, and conversation_url so DOM snapshots never pollute your main coding thread.',
+      },
+      {
+        title: 'Pre-Check Dedup & Safe Download Archiver',
+        description:
+          'Checks for existing target files before generating to save quota; snapshots the downloads folder and waits for stable file sizes so unrelated downloads are never touched.',
+      },
+      {
+        title: 'Zero Reverse Engineering, Safe Boundaries',
+        description:
+          'Runs purely locally with no cookie extraction or private endpoints; immediately pauses and hands control back to you on login walls, CAPTCHAs, or quota limits.',
+      },
+    ],
+    screenshots: [
+      {
+        title: 'Multi-Turn Asset & Archive Workflow',
+        caption: 'Invoke directly in coding sessions to generate, iterate, and archive original assets to project paths.',
+      },
+      {
+        title: 'Modular Session & Safety Layer',
+        caption: 'Decouples browser safety rules from task flows, ready for Deep Research, Canvas, and batch workflows.',
+      },
+    ],
+    installSteps: [
+      'Sign in to gemini.google.com in Chrome, install chrome-use (verify with chrome-use doctor), and ensure Python 3.9+ is available.',
+      'Recommended one-line install across Antigravity, Claude Code, Codex, and Cursor: npx skills add kirktools/gemini-web-skill -g.',
+      'Or clone directly without Node: git clone https://github.com/kirktools/gemini-web-skill.git ~/.agents/skills/gemini-web-skill.',
+      'Invoke naturally in your coding session to generate or edit assets and archive them to local project paths.',
+    ],
+    privacy: {
+      summary:
+        'gemini-web-skill is a local-only open-source Agent Skill and Python stdlib script. It never extracts, stores, or transmits Google cookies, tokens, or credentials, and includes zero telemetry.',
+      dataCollection:
+        'Operates no backend servers and collects no prompts, images, or browsing history. All interactions happen directly between your logged-in Chrome browser and gemini.google.com.',
+      localStorage:
+        'Only moves and renames newly downloaded media files you explicitly requested into your chosen project directory, with no hidden databases or cloud sync.',
+      permissions: [
+        {
+          name: 'Local chrome-use Browser Control',
+          reason: 'Drives your real logged-in Chrome tab on gemini.google.com to trigger generation and download originals; never bypasses logins or CAPTCHAs.',
+        },
+        {
+          name: 'Downloads & Target Directory Access',
+          reason: 'Compares download snapshots, waits for file stability, and archives generated assets to your specified local path.',
+        },
+      ],
+      thirdParty:
+        'Contains no analytics or advertising SDKs. Usage of gemini.google.com is governed by Google’s terms and privacy policy; this project is independent and not affiliated with Google.',
+    },
+  },
+  certup: {
+    tagline: 'Safe, non-invasive, rollback-ready HTTPS & Nginx automation CLI for Linux.',
+    description:
+      'certup (@kirktools/certup) is a zero-dependency Node.js CLI for automating Linux HTTPS certificates and Nginx site configs. It wraps temporary HTTP-01 bootstrap, certbot certonly --webroot, timestamped config backups with nginx -t rollback, and systemd auto-renewal into one clean command without rewriting your custom Nginx templates.',
+    highlights: ['Non-Invasive Issue', 'Atomic Rollback', 'Zero Runtime Deps'],
+    features: [
+      {
+        title: 'Safe Default & Smart Mode Inference',
+        description:
+          'sudo certup add example.com defaults to cert-only mode without touching app Nginx configs; pass --root or --proxy to generate static-site or reverse-proxy HTTPS configs.',
+      },
+      {
+        title: 'Non-Invasive Issuance & Atomic Rollback',
+        description:
+          'Uses temporary HTTP-01 bootstrap + certbot certonly --webroot, backs up site files before edits, reloads only when nginx -t passes, and automatically rolls back on failure.',
+      },
+      {
+        title: 'Multi-Distro Detection & Full Lifecycle',
+        description:
+          'Parses nginx -T to detect site directories (conf.d, sites-enabled, custom/panel vhosts), with add, status, renew, remove, and --dry-run preview commands.',
+      },
+      {
+        title: 'Zero Runtime Dependencies & Safe Execution',
+        description:
+          'Built purely with Node.js (>= 22.12) stdlib with no daemon or telemetry; invokes external binaries via argument arrays with strict domain, path, and filename allowlists.',
+      },
+    ],
+    screenshots: [
+      {
+        title: 'One-Command Issuance & Auto-Renewal',
+        caption: 'Supports cert-only, static site (--root), and reverse proxy (--proxy) modes with --dry-run inspection.',
+      },
+      {
+        title: 'Status Inspection & Safe Cleanup',
+        caption: 'Use certup status, renew, and remove to inspect expiry, test renewal, or remove only certup-managed files.',
+      },
+    ],
+    installSteps: [
+      'Prerequisites: Linux server with Node.js >= 22.12 and Nginx, domain DNS pointing to the server, and TCP 80/443 open.',
+      'Install globally via npm install -g @kirktools/certup, or run directly with sudo npx @kirktools/certup add example.com.',
+      'Preview environment checks and planned changes first with sudo certup add example.com --dry-run.',
+      'Inspect certificate expiry and systemd renewal timers with sudo certup status or dry-run renewals with sudo certup renew --dry-run.',
+    ],
+    privacy: {
+      summary:
+        'certup is an open-source, locally executed CLI tool that exits immediately after completion—no background daemon, no server reporting, and zero telemetry.',
+      dataCollection:
+        'Never sends server info, domains, or metrics to the author or third-party analytics. Network traffic occurs only when Certbot communicates with Let’s Encrypt ACME or during optional local HTTP/HTTPS reachability checks.',
+      localStorage:
+        'Reads and writes only per-site Nginx configs, timestamped backups, ACME webroot files, and Certbot certificates on your Linux host without modifying main nginx.conf.',
+      permissions: [
+        {
+          name: 'root / sudo Privileges (Local Linux Host)',
+          reason: 'Required to manage per-site Nginx configs, run nginx -t / reload, execute certbot, and configure systemd renewal timers.',
+        },
+      ],
+      thirdParty:
+        'Zero runtime npm dependencies and no tracking SDKs. Certificate issuance is governed by Let’s Encrypt and Certbot terms.',
     },
   },
   'pkg-logging': {

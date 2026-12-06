@@ -34,7 +34,7 @@ export const siteConfig = {
   url: 'https://kirkdev.cn',
   title: 'Kirk Dev — 打造顺手的 AI 与效率小工具',
   description:
-    'Kirk 的个人开发者品牌主页与作品集官网，集中展示 kirktools 组织下的 Chrome 插件、独立应用与效率工具。',
+    'Kirk 的个人开发者品牌主页与作品集官网，集中展示 kirktools 组织下的 Chrome 插件、macOS 原生应用、CLI 工具、Agent Skill 与共享 Swift Package。',
   lang: 'zh-CN',
   copyrightStartYear: 2026,
 
@@ -45,7 +45,7 @@ export const siteConfig = {
     /** 联系邮箱：开通或确定后在此填写，留空时页面自动隐藏邮箱入口 */
     email: '',
     githubOrgUrl: 'https://github.com/kirktools',
-    bio: '专注于构建轻量、克制、顺手的 AI 与日常效率工具，涵盖 Chrome 浏览器扩展、独立桌面/Web 应用及开发者小工具。',
+    bio: '专注于构建轻量、克制、顺手的 AI 与日常效率工具，涵盖 Chrome 浏览器扩展、原生 macOS 应用、CLI 工具、Agent Skill 及共享 Swift Package。',
   },
 
   hero: {
@@ -80,7 +80,7 @@ export const siteConfig = {
       name: 'kirktools',
       label: '效率与 AI 工具',
       url: 'https://github.com/kirktools',
-      description: 'Chrome 插件、AI 助手工具与日常提效应用。',
+      description: 'Chrome 插件、macOS 原生应用、CLI 工具与 Agent Skill 等开源效率工具。',
       enabled: true,
     },
     kirkplay: {
