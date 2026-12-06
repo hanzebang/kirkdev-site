@@ -20,7 +20,7 @@ WEB_ROOT=/var/www/example-site
 CERT_NAME=example.com-web
 ```
 
-使用非 root 发布账号，且只给它本站目录的权限。用 Node ≥22.12、pnpm 10 构建；不必升级到 pnpm 11。
+可使用独立发布账号或 `root` 登录 ECS（脚本通过 `/var/www/<站点目录>` 与 `.kirk-static-deploy-v1` 标记限定操作范围）。用 Node ≥22.12、pnpm 10 构建；不必升级到 pnpm 11。
 
 ## 1. 首次上站：先核对现有 Nginx 和证书
 

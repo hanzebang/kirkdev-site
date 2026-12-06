@@ -46,7 +46,6 @@ case $op in
   upload|activate|rollback) ;;
   *) fail 'Unknown operation';;
 esac
-[[ $(id -u) != 0 ]] || fail 'Run as the non-root deployment user'
 [[ ! -L "$root/.deploy.lock" ]] || fail 'Invalid lock file'
 exec 9>>"$root/.deploy.lock"
 flock -n 9 || fail 'Another deployment is in progress'

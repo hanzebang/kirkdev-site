@@ -39,7 +39,6 @@ load_ssh() {
   load_config
   [[ ${DEPLOY_HOST:-} =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || die '请确认 DEPLOY_HOST'
   [[ ${DEPLOY_USER:-} =~ ^[a-z_][a-z0-9_-]*$ ]] || die '请确认并填写 DEPLOY_USER'
-  [[ ${DEPLOY_USER:-} != root ]] || die '请使用非 root 的发布账号'
   [[ ${DEPLOY_PORT:-22} =~ ^[1-9][0-9]{0,4}$ ]] &&
     (( ${DEPLOY_PORT:-22} <= 65535 )) || die 'DEPLOY_PORT 不合法'
   [[ ${DEPLOY_KEY:-} == /* && -f $DEPLOY_KEY && -r $DEPLOY_KEY ]] ||
