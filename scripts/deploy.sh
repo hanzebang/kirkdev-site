@@ -178,14 +178,19 @@ cmd_deploy() {
 
   printf '==> [2/2] 检查 ECS 远端状态\n' >&2
   load_ssh
-  local remote_status current_ver previous_ver remote_exists
+  local remote_status remote_init current_ver previous_ver remote_exists
   remote_status=$(remote_exec check "$release")
+  remote_init=$(printf '%s\n' "$remote_status" | awk -F': ' '/^Initialized:/ {print $2}')
   current_ver=$(printf '%s\n' "$remote_status" | awk -F': ' '/^Current:/ {print $2}')
   previous_ver=$(printf '%s\n' "$remote_status" | awk -F': ' '/^Previous:/ {print $2}')
   remote_exists=$(printf '%s\n' "$remote_status" | awk -F': ' '/^Exists:/ {print $2}')
 
   local action_desc="上传归档 -> 原子切换 current -> 线上路由/TLS 验收"
-  if [[ $remote_exists == "yes" ]]; then
+  local init_note="已就绪"
+  if [[ $remote_init == "no" ]]; then
+    init_note="尚未创建（确认后自动初始化 $WEB_ROOT）"
+    action_desc="自动创建站点目录 -> 上传归档 -> 原子切换 current -> 线上路由/TLS 验收"
+  elif [[ $remote_exists == "yes" ]]; then
     action_desc="远端已存在该版本，直接原子切换 current -> 线上路由/TLS 验收"
   fi
 
@@ -196,6 +201,7 @@ cmd_deploy() {
   校验状态: $verify_note
   目标站点: https://$SITE_HOST
   远端主机: $DEPLOY_USER@$DEPLOY_HOST:$WEB_ROOT
+  目录状态: $init_note
   线上当前: ${current_ver:-(none)}
   线上上版: ${previous_ver:-(none)}
   本次版本: $release ($size)

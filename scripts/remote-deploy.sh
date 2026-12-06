@@ -3,14 +3,9 @@
 set -euo pipefail
 root=$1 op=$2 release=${3:-}
 fail() { printf '%s\n' "$*" >&2; exit 1; }
-[[ $root =~ ^/var/www/[a-zA-Z0-9][a-zA-Z0-9_-]*$ && $(cd -- "$root" && pwd -P) == "$root" ]] ||
-  fail 'Not a real dedicated site directory'
-[[ -f "$root/.kirk-static-deploy-v1" && ! -L "$root/.kirk-static-deploy-v1" ]] ||
-  fail 'Dedicated site marker missing'
-[[ -d "$root/releases" && ! -L "$root/releases" ]] || fail 'Invalid releases directory'
-for name in current previous; do
-  [[ ! -e "$root/$name" || -L "$root/$name" ]] || fail "$name is not a symlink"
-done
+[[ $root =~ ^/var/www/[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] ||
+  fail 'WEB_ROOT must be a direct subdirectory under /var/www'
+
 valid_id() {
   [[ $1 =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || $1 =~ ^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{7,40}-[0-9]{4}$ ]]
 }
@@ -29,10 +24,64 @@ switch_link() {
   ln -s "releases/$2" "$tmp/$1"
   mv -Tf "$tmp/$1" "$root/$1"
 }
+
+is_empty_dir() {
+  [[ -d "$1" && ! -L "$1" && -z $(find "$1" -mindepth 1 -maxdepth 1 -print -quit) ]]
+}
+
+ensure_site_dir() {
+  if [[ ! -e "$root" && ! -L "$root" ]]; then
+    install -d -m 0755 "$root" "$root/releases" "$root/acme"
+    install -m 0644 /dev/null "$root/.kirk-static-deploy-v1"
+    printf 'Initialized: %s\n' "$root"
+    return 0
+  fi
+  [[ -d "$root" && ! -L "$root" && $(cd -- "$root" && pwd -P) == "$root" ]] ||
+    fail 'Not a real dedicated site directory'
+  if [[ ! -e "$root/.kirk-static-deploy-v1" ]]; then
+    if is_empty_dir "$root"; then
+      install -d -m 0755 "$root/releases" "$root/acme"
+      install -m 0644 /dev/null "$root/.kirk-static-deploy-v1"
+      printf 'Initialized: %s\n' "$root"
+    else
+      fail 'Existing non-empty directory is missing .kirk-static-deploy-v1 marker; refusing to touch'
+    fi
+  fi
+  [[ -f "$root/.kirk-static-deploy-v1" && ! -L "$root/.kirk-static-deploy-v1" ]] ||
+    fail 'Dedicated site marker invalid'
+  [[ -d "$root/releases" && ! -L "$root/releases" ]] || install -d -m 0755 "$root/releases"
+  [[ -d "$root/acme" && ! -L "$root/acme" ]] || install -d -m 0755 "$root/acme"
+  for name in current previous; do
+    [[ ! -e "$root/$name" || -L "$root/$name" ]] || fail "$name is not a symlink"
+  done
+}
+
 case $op in
   check)
-    for cmd in flock mktemp tar mv; do command -v "$cmd" >/dev/null || fail "Missing $cmd"; done
-    [[ -w "$root" && -w "$root/releases" ]] || fail 'Deployment user cannot write site directories'
+    for cmd in flock mktemp tar mv install; do command -v "$cmd" >/dev/null || fail "Missing $cmd"; done
+    if [[ ! -e "$root" && ! -L "$root" ]]; then
+      printf 'Initialized: no\n'
+      printf 'Current: (none)\n'
+      printf 'Previous: (none)\n'
+      [[ -n $release ]] && printf 'Exists: no\n'
+      exit 0
+    fi
+    [[ -d "$root" && ! -L "$root" && $(cd -- "$root" && pwd -P) == "$root" ]] ||
+      fail 'Not a real dedicated site directory'
+    if [[ ! -e "$root/.kirk-static-deploy-v1" ]]; then
+      if is_empty_dir "$root"; then
+        printf 'Initialized: no\n'
+        printf 'Current: (none)\n'
+        printf 'Previous: (none)\n'
+        [[ -n $release ]] && printf 'Exists: no\n'
+        exit 0
+      fi
+      fail 'Existing non-empty directory is missing .kirk-static-deploy-v1 marker; refusing to touch'
+    fi
+    [[ -f "$root/.kirk-static-deploy-v1" && ! -L "$root/.kirk-static-deploy-v1" ]] ||
+      fail 'Dedicated site marker invalid'
+    [[ -w "$root" ]] || fail 'Deployment user cannot write site directory'
+    printf 'Initialized: yes\n'
     printf 'Current: %s\n' "$(read_link_id current || printf '(none)')"
     printf 'Previous: %s\n' "$(read_link_id previous || printf '(none)')"
     if [[ -n $release ]]; then
@@ -46,6 +95,8 @@ case $op in
   upload|activate|rollback) ;;
   *) fail 'Unknown operation';;
 esac
+
+ensure_site_dir
 [[ ! -L "$root/.deploy.lock" ]] || fail 'Invalid lock file'
 exec 9>>"$root/.deploy.lock"
 flock -n 9 || fail 'Another deployment is in progress'
