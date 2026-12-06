@@ -20,9 +20,20 @@
 ## 站点特性
 
 - 支持 **简体中文 / English** 双语静态路由（`/` 与 `/en`）
-- 支持 **深色 / 浅色** 主题切换
+- 支持 **深色 / 浅色** 主题切换（默认跟随系统）
 - 同时作为各项目的官方介绍页与独立隐私政策承载页（`/projects/<slug>/privacy`）
+- **纯静态零追踪**：无第三方统计脚本、无多余云端依赖，本地配置与发布产物全部隔离在 `.local/`
+
+## 常用命令
+
+```bash
+pnpm dev        # 本地开发预览（http://localhost:4321）
+pnpm build      # 构建纯静态产物（输出至 dist/）
+pnpm preview    # 预览构建产物
+pnpm release    # 确认发版：更新版本号、打 tag 并推送触发 GitHub Release 产物归档（支持 --dry-run）
+pnpm run deploy # 交互式部署至 ECS：默认拉取最新 GitHub Release 产物、SHA256 校验并确认 (y/N) 后上线验收
+```
 
 ---
 
-<sub>站点本地开发、内容维护与部署说明请见 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)。</sub>
+<sub>完整开发、内容维护、ECS 首次接入与回滚说明请见 [docs/MAINTENANCE.md](docs/MAINTENANCE.md) 与 [docs/DEPLOY.md](docs/DEPLOY.md)。</sub>

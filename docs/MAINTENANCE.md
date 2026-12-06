@@ -19,7 +19,19 @@ pnpm build
 
 # 本地预览构建产物
 pnpm preview
+
+# 打版本标签并触发 GitHub Release（默认 patch，支持 minor/major/X.Y.Z 与 --dry-run）
+pnpm release --dry-run
+pnpm release
+
+# 交互式部署至 ECS（默认拉取最新 GitHub Release 产物、SHA256 校验、y/N 确认并验收；也可指定 vX.Y.Z）
+pnpm run deploy
+
+# 回退到上一版本（展示版本信息后输入 y 确认）
+pnpm run deploy --rollback
 ```
+
+> `pnpm check` 用于 CI 与改动前后的公开内容隐私自检和产物校验，日常部署时 `pnpm run deploy` 会自动调用，无需手动单独执行。
 
 ## 目录结构
 
@@ -101,3 +113,5 @@ kirkdev-site/
 - **国内静态托管 / CDN**（阿里云 ESA Pages / OSS+CDN、腾讯云 EdgeOne Pages 等）：
   - 构建命令：`pnpm build`
   - 输出目录：`dist`
+
+ECS 手动发布脚本、首次 Nginx/Certbot 接入和回滚见 [DEPLOY.md](DEPLOY.md)。
