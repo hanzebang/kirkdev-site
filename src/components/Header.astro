@@ -39,12 +39,15 @@ function isActive(href: string, external?: boolean): boolean {
 }
 ---
 
-<header class="w-full pt-3">
+<header class="glass-header w-full" data-glass-header data-scrolled="false">
   <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
     <!-- 品牌标识 -->
-    <a href={withLocalePath('/', locale)} class="group flex items-center gap-2.5">
+    <a
+      href={withLocalePath('/', locale)}
+      class="apple-press group flex items-center gap-2.5 rounded-xl py-1 pr-1.5"
+    >
       <span
-        class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xs transition group-hover:scale-105"
+        class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xs ring-1 ring-inset ring-white/25 transition-transform duration-200 group-hover:scale-105"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 5v14"></path>
@@ -58,20 +61,34 @@ function isActive(href: string, external?: boolean): boolean {
     </a>
 
     <!-- 右侧极简操作区 -->
-    <div class="flex items-center gap-2 sm:gap-3.5">
-      <nav aria-label="Main navigation" class="hidden items-center gap-1 sm:flex">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <nav
+        aria-label="Main navigation"
+        data-spring-nav
+        class="relative hidden items-center gap-0.5 sm:flex"
+      >
+        <!-- 可中断弹簧滑动药丸指示器 -->
+        <span
+          data-nav-pill
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 rounded-lg bg-zinc-900/[0.06] opacity-0 ring-1 ring-inset ring-zinc-900/[0.04] transition-opacity duration-200 dark:bg-white/[0.09] dark:ring-white/[0.06]"
+        ></span>
+
         {
           navItems.map((item) => {
             const active = isActive(item.href, item.external);
             return (
               <a
                 href={item.href}
+                data-nav-item
+                data-active={active ? 'true' : 'false'}
+                aria-current={active ? 'page' : undefined}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 class:list={[
-                  'inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition',
+                  'apple-press relative z-10 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium',
                   active
-                    ? 'text-zinc-900 dark:text-zinc-50'
+                    ? 'text-zinc-950 dark:text-zinc-50'
                     : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100',
                 ]}
               >
@@ -95,12 +112,12 @@ function isActive(href: string, external?: boolean): boolean {
         href={switchHref}
         aria-label={t.a11y.switchLang}
         title={t.a11y.switchLang}
-        class="inline-flex h-7 items-center rounded-lg px-2 font-mono text-[11px] font-medium text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
+        class="apple-press-icon inline-flex h-7 items-center rounded-lg px-2 font-mono text-[11px] font-medium text-zinc-600 hover:bg-zinc-900/[0.06] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
       >
         {locale === 'zh' ? 'EN' : '中文'}
       </a>
 
-      <ThemeToggle />
+      <ThemeToggle locale={locale} />
 
       <a
         href={siteConfig.author.githubOrgUrl}
@@ -108,7 +125,7 @@ function isActive(href: string, external?: boolean): boolean {
         rel="noopener noreferrer"
         aria-label={t.a11y.visitGithub}
         title="GitHub · kirktools"
-        class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100"
+        class="apple-press-icon inline-flex h-7 w-7 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-900/[0.06] hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path
@@ -125,7 +142,8 @@ function isActive(href: string, external?: boolean): boolean {
         id="mobile-menu-btn"
         aria-label={t.a11y.openMenu}
         aria-expanded="false"
-        class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-200/60 hover:text-zinc-900 sm:hidden dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100 cursor-pointer"
+        aria-controls="mobile-menu"
+        class="apple-press-icon inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-900/[0.06] hover:text-zinc-950 sm:hidden dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16"></path>
@@ -136,14 +154,16 @@ function isActive(href: string, external?: boolean): boolean {
     </div>
   </div>
 
-  <!-- 移动端折叠导航 -->
+  <!-- 移动端悬浮磨砂浮层（锚定右上角触发器，支持上滑手势收起） -->
   <div
     id="mobile-menu"
-    class="mx-auto mt-1 hidden max-w-5xl px-4 sm:hidden"
+    data-open="false"
+    aria-hidden="true"
+    class="apple-popover absolute inset-x-0 top-full z-50 mx-auto max-w-5xl px-4 pt-1.5 sm:hidden"
   >
     <nav
       aria-label="Mobile navigation"
-      class="flex flex-col gap-1 rounded-2xl border border-zinc-200/80 bg-white/95 p-2 shadow-lg backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-900/95"
+      class="flex flex-col gap-1 rounded-2xl border border-zinc-200/80 bg-white/85 p-2 shadow-xl shadow-zinc-950/10 ring-1 ring-inset ring-white/60 backdrop-blur-2xl backdrop-saturate-150 dark:border-zinc-700/70 dark:bg-zinc-900/85 dark:shadow-black/50 dark:ring-white/10"
     >
       {
         navItems.map((item) => {
@@ -151,13 +171,14 @@ function isActive(href: string, external?: boolean): boolean {
           return (
             <a
               href={item.href}
+              aria-current={active ? 'page' : undefined}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener noreferrer' : undefined}
               class:list={[
-                'flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition',
+                'apple-press flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium',
                 active
-                  ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
-                  : 'text-zinc-600 hover:bg-zinc-100/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100',
+                  ? 'bg-zinc-900/[0.07] text-zinc-950 dark:bg-white/[0.1] dark:text-zinc-50'
+                  : 'text-zinc-600 hover:bg-zinc-900/[0.04] hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100',
               ]}
             >
               <span>{item.label}</span>
@@ -171,15 +192,10 @@ function isActive(href: string, external?: boolean): boolean {
           );
         })
       }
+      <span
+        aria-hidden="true"
+        class="mx-auto mt-1 h-1 w-8 rounded-full bg-zinc-300/80 dark:bg-zinc-700/80"
+      ></span>
     </nav>
   </div>
 </header>
-
-<script>
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  menuBtn?.addEventListener('click', () => {
-    const isHidden = mobileMenu?.classList.toggle('hidden');
-    menuBtn.setAttribute('aria-expanded', String(!isHidden));
-  });
-</script>

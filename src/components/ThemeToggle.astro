@@ -1,16 +1,24 @@
 ---
+import { ui, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'zh' } = Astro.props;
+const label = ui[locale].a11y.toggleTheme;
 ---
 
 <button
   type="button"
   data-theme-toggle
-  aria-label="切换浅色或深色主题"
-  title="切换浅色 / 深色主题"
-  class="relative inline-flex h-7 w-12 items-center rounded-full border border-zinc-200/90 bg-zinc-100/90 p-0.5 text-zinc-500 transition hover:border-zinc-300 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:border-zinc-600 cursor-pointer"
+  aria-label={label}
+  title={label}
+  class="apple-press-icon relative inline-flex h-7 w-12 cursor-pointer items-center rounded-full border border-zinc-300/80 bg-zinc-200/70 p-0.5 text-zinc-500 shadow-inner hover:border-zinc-400/80 dark:border-zinc-700/80 dark:bg-zinc-800/85 dark:text-zinc-400 dark:hover:border-zinc-600"
 >
-  <span class="sr-only">切换主题</span>
+  <span class="sr-only">{label}</span>
   <!-- 太阳图标（左侧） -->
-  <span class="flex h-5.5 w-5.5 items-center justify-center">
+  <span class="relative z-10 flex h-5.5 w-5.5 items-center justify-center transition-colors duration-200 text-amber-500 dark:text-zinc-500">
     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4"></circle>
       <path d="M12 2v2"></path>
@@ -22,25 +30,37 @@
     </svg>
   </span>
   <!-- 月亮图标（右侧） -->
-  <span class="flex h-5.5 w-5.5 items-center justify-center">
+  <span class="relative z-10 flex h-5.5 w-5.5 items-center justify-center transition-colors duration-200 text-zinc-400 dark:text-sky-300">
     <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
     </svg>
   </span>
-  <!-- 滑动圆点 -->
+  <!-- 触感弹簧滑块 -->
   <span
-    class="pointer-events-none absolute left-0.5 h-5.5 w-5.5 rounded-full bg-white shadow-xs transition-transform duration-200 dark:translate-x-5 dark:bg-zinc-200"
+    class="apple-switch-thumb pointer-events-none absolute left-0.5 h-5.5 w-5.5 rounded-full bg-white shadow-sm ring-1 ring-black/[0.04] dark:translate-x-5 dark:bg-zinc-900 dark:ring-white/10"
     aria-hidden="true"
   ></span>
 </button>
 
 <script>
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   const buttons = document.querySelectorAll('[data-theme-toggle]');
+  let transitionTimer: number | undefined;
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const nextIsDark = !document.documentElement.classList.contains('dark');
-      document.documentElement.classList.toggle('dark', nextIsDark);
+      const root = document.documentElement;
+      if (!reducedMotionMq.matches) {
+        root.classList.add('theme-transitioning');
+        window.clearTimeout(transitionTimer);
+        transitionTimer = window.setTimeout(() => {
+          root.classList.remove('theme-transitioning');
+        }, 260);
+      }
+
+      const nextIsDark = !root.classList.contains('dark');
+      root.classList.toggle('dark', nextIsDark);
       if (nextIsDark === mq.matches) {
         localStorage.removeItem('theme');
       } else {

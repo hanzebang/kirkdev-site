@@ -4,22 +4,45 @@
 
 @layer base {
   :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
-      "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI",
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue",
+      Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+
+    /* Apple Fluid Motion curves (critically damped & momentum) */
+    --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-press: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-spring-soft: cubic-bezier(0.32, 1.18, 0.54, 1);
   }
 
   html {
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-[#f7f7f5] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100;
+    @apply bg-[#f5f5f7] text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100;
     @apply selection:bg-sky-500/20 selection:text-sky-700 dark:selection:text-sky-300;
+  }
+
+  /* Kill 300ms tap delay & default mobile flash on interactive controls */
+  a,
+  button,
+  [role="button"],
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Accessible Apple-style keyboard focus ring */
+  :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid rgb(14 165 233 / 0.85);
+    outline-offset: 2px;
   }
 
   code,
@@ -27,19 +50,268 @@
   kbd {
     font-family: var(--font-mono);
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Smooth brightness easing when toggling light/dark theme (avoid abrupt jumps) */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 240ms !important;
+  transition-timing-function: var(--ease-fluid) !important;
+}
+
+/* ==========================================================================
+   Optical Typography Scale (size-specific tracking & inverse leading)
+   ========================================================================== */
+
+.type-display {
+  font-size: clamp(2.25rem, 4.6vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-optical-sizing: auto;
+}
+
+.type-title {
+  line-height: 1.16;
+  letter-spacing: -0.024em;
+  font-optical-sizing: auto;
+}
+
+.type-card-title {
+  line-height: 1.28;
+  letter-spacing: -0.014em;
+}
+
+.type-caption {
+  letter-spacing: 0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Response & Instant Pointer-Down Feedback (§1 Response)
+   ========================================================================== */
+
+.apple-press {
+  transition:
+    transform 180ms var(--ease-fluid),
+    background-color 180ms var(--ease-fluid),
+    border-color 180ms var(--ease-fluid),
+    color 180ms var(--ease-fluid),
+    box-shadow 220ms var(--ease-fluid);
+}
+
+.apple-press:active {
+  transform: scale(0.965);
+  transition-duration: 85ms;
+  transition-timing-function: var(--ease-press);
+}
+
+.apple-press-icon {
+  transition:
+    transform 180ms var(--ease-fluid),
+    background-color 180ms var(--ease-fluid),
+    color 180ms var(--ease-fluid);
+}
+
+.apple-press-icon:active {
+  transform: scale(0.92);
+  transition-duration: 80ms;
+  transition-timing-function: var(--ease-press);
+}
+
+.apple-press-card {
+  transition:
+    transform 260ms var(--ease-fluid),
+    border-color 240ms var(--ease-fluid),
+    box-shadow 280ms var(--ease-fluid),
+    background-color 240ms var(--ease-fluid);
+}
+
+.apple-press-card:active {
+  transform: scale(0.986);
+  transition-duration: 95ms;
+  transition-timing-function: var(--ease-press);
+}
+
+/* ==========================================================================
+   Materials & Depth — Floating Translucent Chrome & Layered Surfaces (§12)
+   ========================================================================== */
+
+/* Floating sticky header: transparent at rest, materializes on scroll */
+.glass-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition:
+    background-color 260ms var(--ease-fluid),
+    box-shadow 260ms var(--ease-fluid),
+    backdrop-filter 260ms var(--ease-fluid);
+}
+
+.glass-header::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 18px;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgb(245 245 247 / 0.72), transparent);
+  transition: opacity 260ms var(--ease-fluid);
+}
+
+.dark .glass-header::after {
+  background: linear-gradient(to bottom, rgb(9 9 11 / 0.72), transparent);
+}
+
+.glass-header[data-scrolled="true"] {
+  background-color: rgb(245 245 247 / 0.76);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow:
+    inset 0 -0.5px 0 rgb(24 24 27 / 0.08),
+    0 8px 24px -16px rgb(24 24 27 / 0.14);
+}
+
+.dark .glass-header[data-scrolled="true"] {
+  background-color: rgb(9 9 11 / 0.72);
+  box-shadow:
+    inset 0 -0.5px 0 rgb(255 255 255 / 0.09),
+    0 10px 28px -16px rgb(0 0 0 / 0.65);
+}
+
+.glass-header[data-scrolled="true"]::after {
+  opacity: 1;
+}
+
+/* Layered Apple surface with specular top rim & pointer sheen */
+.apple-surface {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 1px 2px rgb(24 24 27 / 0.04),
+    0 8px 24px -18px rgb(24 24 27 / 0.12);
+}
+
+.dark .apple-surface {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.35),
+    0 12px 28px -18px rgb(0 0 0 / 0.6);
+}
+
+.apple-surface:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 4px 12px -4px rgb(24 24 27 / 0.06),
+    0 18px 36px -20px rgb(24 24 27 / 0.18);
+}
+
+.dark .apple-surface:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.13),
+    0 6px 16px -6px rgb(0 0 0 / 0.5),
+    0 22px 42px -20px rgb(0 0 0 / 0.78);
+}
+
+/* Subtle pointer-tracked specular sheen on Bento cards (fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  .bento-spotlight::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    opacity: var(--spot-opacity, 0);
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(255 255 255 / 0.42),
+      transparent 68%
+    );
+    transition: opacity 280ms var(--ease-fluid);
+  }
+
+  .dark .bento-spotlight::before {
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(255 255 255 / 0.075),
+      transparent 68%
+    );
+  }
+}
+
+/* Materializing mobile menu popover anchored to top-right trigger (§7, §12) */
+.apple-popover {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.95);
+  filter: blur(6px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 220ms var(--ease-fluid),
+    transform 260ms var(--ease-fluid),
+    filter 220ms var(--ease-fluid),
+    visibility 0s linear 260ms;
+}
+
+.apple-popover[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 220ms var(--ease-fluid),
+    transform 300ms var(--ease-spring-soft),
+    filter 220ms var(--ease-fluid),
+    visibility 0s linear 0s;
+}
+
+/* iOS-inspired tactile theme toggle thumb */
+.apple-switch-thumb {
+  transition:
+    transform 340ms var(--ease-spring-soft),
+    width 140ms var(--ease-press),
+    background-color 220ms var(--ease-fluid),
+    box-shadow 220ms var(--ease-fluid);
+}
+
+[data-theme-toggle]:active .apple-switch-thumb {
+  width: 1.625rem;
+}
+
+.dark [data-theme-toggle]:active .apple-switch-thumb {
+  transform: translateX(1.02rem);
 }
 
 /* 顶部极光环境光晕（对应设计稿顶部青蓝氛围光） */
 .top-aurora {
   background:
-    radial-gradient(50% 38% at 48% -8%, rgb(14 165 233 / 0.16), transparent 72%),
-    radial-gradient(35% 28% at 65% -4%, rgb(99 102 241 / 0.10), transparent 70%);
+    radial-gradient(50% 38% at 48% -8%, rgb(14 165 233 / 0.15), transparent 72%),
+    radial-gradient(35% 28% at 65% -4%, rgb(99 102 241 / 0.09), transparent 70%);
 }
 
 .dark .top-aurora {
   background:
-    radial-gradient(50% 40% at 48% -6%, rgb(56 189 248 / 0.22), transparent 72%),
-    radial-gradient(35% 30% at 64% -2%, rgb(99 102 241 / 0.14), transparent 70%);
+    radial-gradient(50% 40% at 48% -6%, rgb(56 189 248 / 0.21), transparent 72%),
+    radial-gradient(35% 30% at 64% -2%, rgb(99 102 241 / 0.13), transparent 70%);
 }
 
 /* 细微网格背景（仅局部视觉框内使用） */
@@ -56,22 +328,42 @@
     linear-gradient(to bottom, rgb(161 161 170 / 0.08) 1px, transparent 1px);
 }
 
-/* Hotkey 实体感 3D 键帽 */
+/* Hotkey 实体感 3D 键帽（支持物理按压下沉与弹簧回弹） */
 .keycap-3d {
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    0 4px 0 rgb(212 212 216 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 4px 0 rgb(212 212 216 / 0.92),
     0 8px 20px -4px rgb(245 158 11 / 0.22);
+  transition:
+    transform 120ms var(--ease-press),
+    box-shadow 120ms var(--ease-press);
 }
 
 .dark .keycap-3d {
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    0 4px 0 rgb(9 9 11 / 0.95),
-    0 10px 24px -4px rgb(245 158 11 / 0.30);
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 4px 0 rgb(9 9 11 / 0.96),
+    0 10px 24px -4px rgb(245 158 11 / 0.3);
 }
 
-/* 柔和入场动效 */
+.keycap-3d.is-pressed,
+.keycap-3d:active {
+  transform: translateY(3.5px) scale(0.97) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 0.5px 0 rgb(212 212 216 / 0.9),
+    0 2px 6px -2px rgb(245 158 11 / 0.16);
+}
+
+.dark .keycap-3d.is-pressed,
+.dark .keycap-3d:active {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0.5px 0 rgb(9 9 11 / 0.95),
+    0 2px 8px -2px rgb(245 158 11 / 0.22);
+}
+
+/* 柔和入场动效（含轻量错峰支持） */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -83,12 +375,112 @@
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes fadeInOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
+.animate-fade-up {
+  animation: fadeUp 0.44s var(--ease-fluid) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Scroll margin for anchor targets under floating sticky header */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ==========================================================================
+   Tri-Signal Accessibility (§14 Reduced Motion, Transparency & Contrast)
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-fade-up {
-    animation: none;
+    animation: fadeInOnly 180ms ease both;
+    animation-delay: 0ms;
+  }
+
+  .apple-press:active,
+  .apple-press-icon:active,
+  .apple-press-card:active {
+    transform: none;
+  }
+
+  .apple-popover {
+    transform: none;
+    filter: none;
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 160ms;
+  }
+
+  .apple-popover[data-open="true"] {
+    transform: none;
+    filter: none;
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 0s;
+  }
+
+  .apple-switch-thumb {
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+
+  .bento-spotlight::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-header[data-scrolled="true"] {
+    background-color: #f5f5f7;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: inset 0 -1px 0 rgb(24 24 27 / 0.14);
+  }
+
+  .dark .glass-header[data-scrolled="true"] {
+    background-color: #09090b;
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.14);
+  }
+
+  .glass-header::after {
+    display: none;
+  }
+
+  .apple-popover > nav {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .dark .apple-popover > nav {
+    background-color: #18181b !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apple-surface {
+    border-color: rgb(24 24 27 / 0.32) !important;
+  }
+
+  .dark .apple-surface {
+    border-color: rgb(255 255 255 / 0.3) !important;
+  }
+
+  .glass-header[data-scrolled="true"] {
+    box-shadow: inset 0 -1px 0 rgb(24 24 27 / 0.28);
+  }
+
+  .dark .glass-header[data-scrolled="true"] {
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.28);
   }
 }

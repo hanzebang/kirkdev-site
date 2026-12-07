@@ -16,11 +16,11 @@ const hasEmail = Boolean(siteConfig.author.email);
 
 <BaseLayout title={t.pageTitle} description={t.pageDesc} locale={locale}>
   <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-    <div class="max-w-2xl">
-      <p class="font-mono text-xs font-medium uppercase tracking-wider text-sky-600 dark:text-sky-400">
+    <div class="animate-fade-up max-w-2xl">
+      <p class="type-caption font-mono text-xs font-medium uppercase tracking-wider text-sky-600 dark:text-sky-400">
         {t.eyebrow}
       </p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+      <h1 class="type-title mt-2 text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-zinc-50">
         {t.greeting}
       </h1>
       <p class="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
@@ -41,7 +41,7 @@ const hasEmail = Boolean(siteConfig.author.email);
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         {
           t.focusAreas.map((area) => (
-            <div class="rounded-2xl border border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/50">
+            <div class="apple-surface rounded-2xl border border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/55">
               <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{area.title}</h3>
               <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {area.description}
@@ -62,7 +62,7 @@ const hasEmail = Boolean(siteConfig.author.email);
             enabledOrgs.map((org) => {
               const orgText = t.orgs[org.id];
               return (
-                <div class="rounded-2xl border border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/50">
+                <div class="apple-surface rounded-2xl border border-zinc-200/80 bg-white/90 p-5 dark:border-zinc-800/80 dark:bg-zinc-900/55">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                       {org.name}
@@ -98,7 +98,7 @@ const hasEmail = Boolean(siteConfig.author.email);
     )}
 
     <div
-      class="mt-14 rounded-2xl border border-zinc-200/80 bg-white/90 p-6 sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/60"
+      class="apple-surface mt-14 rounded-2xl border border-zinc-200/80 bg-white/90 p-6 sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/60"
     >
       <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
         {t.contactTitle}
@@ -109,7 +109,7 @@ const hasEmail = Boolean(siteConfig.author.email);
         {hasEmail && (
           <a
             href={`mailto:${siteConfig.author.email}`}
-            class="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+            class="apple-press inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
@@ -124,7 +124,7 @@ const hasEmail = Boolean(siteConfig.author.email);
           target="_blank"
           rel="noopener noreferrer"
           class:list={[
-            'inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition',
+            'apple-press inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium',
             hasEmail
               ? 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-100'
               : 'bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200',

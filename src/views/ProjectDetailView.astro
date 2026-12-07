@@ -20,8 +20,8 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
 
 <BaseLayout title={project.name} description={project.tagline} locale={locale}>
   <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-      <a href={withLocalePath('/', locale)} class="transition hover:text-zinc-900 dark:hover:text-zinc-100">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+      <a href={withLocalePath('/', locale)} class="apple-press rounded-md px-1.5 py-0.5 -ml-1.5 hover:bg-zinc-900/[0.05] hover:text-zinc-950 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100">
         {t.detail.breadcrumbHome}
       </a>
       <span class="text-zinc-300 dark:text-zinc-700">/</span>
@@ -29,7 +29,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
     </nav>
 
     <header
-      class="relative mt-6 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/95 p-6 shadow-xs sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/60"
+      class="apple-surface animate-fade-up relative mt-6 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/95 p-6 sm:p-8 dark:border-zinc-800/80 dark:bg-zinc-900/60"
     >
       <div
         class:list={[
@@ -43,7 +43,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
           <ProjectIcon icon={project.icon} name={project.name} accent={project.accent} size="lg" />
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h1 class="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+              <h1 class="type-title text-2xl font-bold text-zinc-950 sm:text-3xl dark:text-zinc-50">
                 {project.name}
               </h1>
               <StatusBadge status={project.status} locale={locale} />
@@ -56,7 +56,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
               {project.version && (
                 <>
                   <span class="text-zinc-300 dark:text-zinc-700">·</span>
-                  <span class="font-mono">{project.version}</span>
+                  <span class="tabular-nums font-mono">{project.version}</span>
                 </>
               )}
             </div>
@@ -86,7 +86,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
             href={project.storeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-sky-500"
+            class="apple-press inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-sky-500"
           >
             <span>{t.detail.download}</span>
           </a>
@@ -97,7 +97,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
             href={project.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            class="apple-press inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             <span>{t.detail.website}</span>
             <svg class="h-3.5 w-3.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -111,7 +111,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-xs transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+          class="apple-press inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
@@ -125,7 +125,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
 
         <a
           href={privacyHref}
-          class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          class="apple-press inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700/80 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
         >
           <svg class="h-4 w-4 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
@@ -152,9 +152,9 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         {
           project.features.map((feature, index) => (
-            <div class="rounded-xl border border-zinc-200/80 bg-white/90 p-5 transition hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:hover:border-zinc-700">
+            <div class="apple-surface rounded-xl border border-zinc-200/80 bg-white/90 p-5 transition hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/55 dark:hover:border-zinc-700">
               <div class="flex items-center gap-2.5">
-                <span class:list={['flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold', accent.pill]}>
+                <span class:list={['tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold', accent.pill]}>
                   0{index + 1}
                 </span>
                 <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -236,8 +236,8 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
       <ol class="mt-4 space-y-3">
         {
           project.installSteps.map((step, idx) => (
-            <li class="flex items-start gap-3.5 rounded-xl border border-zinc-200/80 bg-white/90 p-4 text-sm leading-relaxed text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-900/50 dark:text-zinc-300">
-              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 font-mono text-xs font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950">
+            <li class="apple-surface flex items-start gap-3.5 rounded-xl border border-zinc-200/80 bg-white/90 p-4 text-sm leading-relaxed text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-900/55 dark:text-zinc-300">
+              <span class="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-900 font-mono text-xs font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950">
                 {idx + 1}
               </span>
               <span>{step}</span>
@@ -260,7 +260,7 @@ const privacyHref = withLocalePath(`/projects/${project.slug}/privacy`, locale);
       </div>
       <a
         href={privacyHref}
-        class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+        class="apple-press inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
       >
         <span>{t.detail.privacyCardBtn}</span>
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
